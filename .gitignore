@@ -1,0 +1,15 @@
+/out/
+/output/
+/archive/
+/docs/source_revisions/
+/atlas/atlas.pdf
+/tools/qa_compare/
+/tools/ref_blueprints/
+/tools/qa_preview_sheet.png
+/.vs/
+/CMakeUserPresets.json
+__pycache__/
+*.pyc
+*.tmp
+*.log
+startup.json

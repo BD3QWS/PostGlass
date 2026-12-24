@@ -1,0 +1,19 @@
+[
+  {"file":"china-post-shanghai-2026.html","source_url":"https://www.chinapost.com.cn/cn/report/2605/9318-1.htm","purpose":"印单编号、地区版尺寸、纸材"},
+  {"file":"china-post-wuxi-2026.html","source_url":"https://www.chinapost.com.cn/cn/report/2604/6672-1.htm","purpose":"回执、CN22 采购规格"},
+  {"file":"china-post-nanjing-2025.html","source_url":"https://www.chinapost.com.cn/cn/report/2503/2608-1.htm","purpose":"邮2103、邮2104、改退等印单"},
+  {"file":"china-post-shenyang-2025.html","source_url":"https://www.chinapost.com.cn/cn/report/2504/1743-1.htm","purpose":"寄递表簿及柜台单式"},
+  {"file":"henan-postal-standards.html","source_url":"https://ha.spb.gov.cn/hnsyzglj/c201858/202403/8d041697fbb6438b8fe44a7de11ce4ff.shtml","purpose":"YZ/T 0104、0047 标准目录及附件入口"},
+  {"file":"ems-products.html","source_url":"https://my.ems.com.cn/intl/shipping/product/product.html","purpose":"国际及港澳台产品目录"},
+  {"file":"ems-export-guide.html","source_url":"https://my.ems.com.cn/pcp-web/f/pcp/indexController/tonoticeindex?ntificationId=fefae4d37e29edad29ca6239889b0032","purpose":"官方跨境打单操作手册附件入口"},
+  {"file":"cainiao-templates.html","source_url":"https://doc.fw199.com/docs/h7b/cnlink-get-standard-tpl","purpose":"EMS、POSTB 版次和打印模板 URL 线索"},
+  {"file":"cainiao-ems-701-141.xml","source_url":"https://cloudprint.cainiao.com/template/standard/701/141","purpose":"平台模板原始定义候选"},
+  {"file":"cainiao-postb-801-151.xml","source_url":"https://cloudprint.cainiao.com/template/standard/801/151","purpose":"平台模板原始定义候选"},
+  {"file":"kdniao-v521.pdf","source_url":"https://www.kdniao.com/file/%E5%BF%AB%E9%80%92%E9%B8%9F%E6%8E%A5%E5%8F%A3%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3v5.21.pdf","purpose":"EMS 两联150及180的尺寸、切点"},
+  {"file":"kdniao-samples.pdf","source_url":"https://fileproxy.kdniao.com/requestDownload?extraRequestId=DW223819960638304256","purpose":"平台版式样例对照，需检查业务字段"},
+  {"file":"qirui-driver.pdf","source_url":"https://www.qrprt.com/upload/202403/26/202403260921196745.pdf","purpose":"打印机纸张预设名称和介质范围，需独立验证邮政版式"},
+  {"file":"upu-2024-circular.pdf","source_url":"https://www.upu.int/UPU/media/upu/files/aboutUpu/acts/05-actsRegulationsConventionAndPostalPayment/CIRC-2024-086.pdf","purpose":"UPU 模板修订记录，独立档案"},
+  {"file":"github-cainiao-client.json","source_url":"https://api.github.com/repos/akebe/cainiao-print/git/trees/HEAD?recursive=1","purpose":"开源菜鸟客户端文档和模板文件路径线索"},
+  {"file":"github-express-api.json","source_url":"https://api.github.com/repos/kodephp/express-api/git/trees/HEAD?recursive=1","purpose":"开源 EMS 布局来源复核"},
+  {"file":"gitee-lodop.json","source_url":"https://gitee.com/api/v5/search/repositories?q=lodop&per_page=30","purpose":"公开 Gitee 打印集成候选"}
+]

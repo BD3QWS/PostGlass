@@ -1,0 +1,6 @@
+file(GLOB_RECURSE forms RELATIVE "${SOURCE}" "${SOURCE}/*.cpform")
+foreach(form IN LISTS forms)
+    get_filename_component(folder "${form}" DIRECTORY)
+    file(MAKE_DIRECTORY "${DESTINATION}/${folder}")
+    configure_file("${SOURCE}/${form}" "${DESTINATION}/${form}" COPYONLY)
+endforeach()

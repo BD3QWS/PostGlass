@@ -1,0 +1,156 @@
+[
+  {
+    "id": "upu-cn07-2017",
+    "name": "UPU CN 07 回执（2017 原页）",
+    "category": "UPU 通用原件参考",
+    "source": "../../archive/upu_reference/regulations-en.pdf",
+    "sha256": "0a4dd158f48e58bfa3042ee8bc107c335067464de685fffc33be5c883eb065e0",
+    "source_url": "https://www.upu.int/UPU/media/upu/files/UPU/aboutUpu/acts/nonPermanentActs/actNonPermanentRegulationsConventionFinalProtocolEn.pdf#page=224",
+    "mm": [
+      210,
+      105
+    ],
+    "page": 224,
+    "dimension_basis": "UPU《Regulations to the Convention》2017 PDF 第 224 页图示标注或同版正面标注 210 × 105 mm",
+    "note": "外文通用历史参考，仅归档；未确认现行版本、收寄用纸或进纸方向，未标定填空字段。",
+    "paper_material": "档案格式参考，来源未载明用纸",
+    "printer_type_hint": "档案格式参考，来源未载明设备",
+    "feed_edge": "short",
+    "crop_pt": [
+      122.7,
+      111.3,
+      719.7,
+      410.9
+    ]
+  },
+  {
+    "id": "upu-cn08-front-2017",
+    "name": "UPU CN 08 查单正面（2017 原页）",
+    "category": "UPU 通用原件参考",
+    "source": "../../archive/upu_reference/regulations-en.pdf",
+    "sha256": "0a4dd158f48e58bfa3042ee8bc107c335067464de685fffc33be5c883eb065e0",
+    "source_url": "https://www.upu.int/UPU/media/upu/files/UPU/aboutUpu/acts/nonPermanentActs/actNonPermanentRegulationsConventionFinalProtocolEn.pdf#page=225",
+    "mm": [
+      210,
+      297
+    ],
+    "page": 225,
+    "dimension_basis": "UPU《Regulations to the Convention》2017 PDF 第 225 页图示标注或同版正面标注 210 × 297 mm",
+    "note": "外文通用历史参考，仅归档；未确认现行版本、收寄用纸或进纸方向，未标定填空字段。",
+    "paper_material": "档案格式参考，来源未载明用纸",
+    "printer_type_hint": "档案格式参考，来源未载明设备",
+    "feed_edge": "short"
+  },
+  {
+    "id": "upu-cn08-back-2017",
+    "name": "UPU CN 08 查单背面（2017 原页）",
+    "category": "UPU 通用原件参考",
+    "source": "../../archive/upu_reference/regulations-en.pdf",
+    "sha256": "0a4dd158f48e58bfa3042ee8bc107c335067464de685fffc33be5c883eb065e0",
+    "source_url": "https://www.upu.int/UPU/media/upu/files/UPU/aboutUpu/acts/nonPermanentActs/actNonPermanentRegulationsConventionFinalProtocolEn.pdf#page=226",
+    "mm": [
+      210,
+      297
+    ],
+    "page": 226,
+    "dimension_basis": "UPU《Regulations to the Convention》2017 PDF 第 226 页图示标注或同版正面标注 210 × 297 mm",
+    "note": "外文通用历史参考，仅归档；未确认现行版本、收寄用纸或进纸方向，未标定填空字段。",
+    "paper_material": "档案格式参考，来源未载明用纸",
+    "printer_type_hint": "档案格式参考，来源未载明设备",
+    "feed_edge": "short"
+  },
+  {
+    "id": "upu-cn23-front-2017",
+    "name": "UPU CN 23 报关单正面（2017 原页）",
+    "category": "UPU 通用原件参考",
+    "source": "../../archive/upu_reference/regulations-en.pdf",
+    "sha256": "0a4dd158f48e58bfa3042ee8bc107c335067464de685fffc33be5c883eb065e0",
+    "source_url": "https://www.upu.int/UPU/media/upu/files/UPU/aboutUpu/acts/nonPermanentActs/actNonPermanentRegulationsConventionFinalProtocolEn.pdf#page=245",
+    "mm": [
+      210,
+      148
+    ],
+    "page": 245,
+    "dimension_basis": "UPU《Regulations to the Convention》2017 PDF 第 245 页图示标注或同版正面标注 210 × 148 mm",
+    "note": "外文通用历史参考，仅归档。四个姓名和企业名称字段的格线来自 PDF 矢量对象，左缘取原印字段字形右缘。填入文字样式使用引擎默认值，来源未载明打印设置。",
+    "paper_material": "档案格式参考，来源未载明用纸",
+    "printer_type_hint": "档案格式参考，来源未载明设备",
+    "feed_edge": "short",
+    "crop_pt": [
+      116.55,
+      91.81,
+      712.24,
+      511.82
+    ],
+    "pdf_fields": [
+      {
+        "type": "field",
+        "field": "sender_name",
+        "label": "Name",
+        "occurrence": 1,
+        "cell_edges_pt": [
+          107.7,
+          123.8,
+          364.95
+        ]
+      },
+      {
+        "type": "field",
+        "field": "sender_company",
+        "label": "Business",
+        "occurrence": 1,
+        "cell_edges_pt": [
+          123.8,
+          138.8,
+          365.2
+        ]
+      },
+      {
+        "type": "field",
+        "field": "recipient_name",
+        "label": "Name",
+        "occurrence": 2,
+        "cell_edges_pt": [
+          185.4,
+          200.4,
+          429
+        ]
+      },
+      {
+        "type": "field",
+        "field": "recipient_company",
+        "label": "Business",
+        "occurrence": 2,
+        "cell_edges_pt": [
+          200.4,
+          215.4,
+          428.85
+        ]
+      }
+    ]
+  },
+  {
+    "id": "upu-cn23-back-2017",
+    "name": "UPU CN 23 报关单背面（2017 原页）",
+    "category": "UPU 通用原件参考",
+    "source": "../../archive/upu_reference/regulations-en.pdf",
+    "sha256": "0a4dd158f48e58bfa3042ee8bc107c335067464de685fffc33be5c883eb065e0",
+    "source_url": "https://www.upu.int/UPU/media/upu/files/UPU/aboutUpu/acts/nonPermanentActs/actNonPermanentRegulationsConventionFinalProtocolEn.pdf#page=246",
+    "mm": [
+      210,
+      148
+    ],
+    "page": 246,
+    "dimension_basis": "UPU《Regulations to the Convention》2017 PDF 第 246 页图示标注或同版正面标注 210 × 148 mm",
+    "note": "外文通用历史参考，仅归档；未确认现行版本、收寄用纸或进纸方向，未标定填空字段。",
+    "paper_material": "档案格式参考，来源未载明用纸",
+    "printer_type_hint": "档案格式参考，来源未载明设备",
+    "feed_edge": "short",
+    "crop_pt": [
+      113.73,
+      91.0,
+      709.17,
+      510.5
+    ]
+  }
+]

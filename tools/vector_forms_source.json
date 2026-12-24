@@ -1,0 +1,1348 @@
+[
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1101-a",
+      "name": "邮 1101 甲 国内挂号信函收据",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1101 甲"
+        ]
+      },
+      "paper": {
+        "width": 100.0,
+        "height": 47.57
+      },
+      "recommended_paper_size_mm": {
+        "width": 100.0,
+        "height": 47.57
+      },
+      "paper_material": "白色热敏收据纸（用户给定）",
+      "printer_type_hint": "热敏打印机",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=228",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=228"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "front_01": "寄达地",
+        "front_02": "收件人姓名",
+        "front_03": "重量",
+        "front_04": "资费"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "front_01",
+          "box": [
+            40.04,
+            17.639,
+            28.399,
+            2.293
+          ],
+          "size": 1.67
+        },
+        {
+          "type": "field",
+          "field": "front_02",
+          "box": [
+            45.332,
+            23.46,
+            23.107,
+            2.293
+          ],
+          "size": 1.67
+        },
+        {
+          "type": "field",
+          "field": "front_03",
+          "box": [
+            37.571,
+            29.281,
+            31.044,
+            2.117
+          ],
+          "size": 1.55
+        },
+        {
+          "type": "field",
+          "field": "front_04",
+          "box": [
+            37.571,
+            35.101,
+            31.221,
+            2.117
+          ],
+          "size": 1.55
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          228,
+          228
+        ],
+        "print_colors": "白纸黑字",
+        "physical_verified": true,
+        "print_policy": "overlay-only"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 228,
+        "clip_pt": [
+          84.56666564941406,
+          116.9000015258789,
+          312.1000061035156,
+          232.10000610351562
+        ]
+      },
+      {
+        "pdf_page": 228,
+        "clip_pt": [
+          84.56666564941406,
+          267.5666809082031,
+          313.4333190917969,
+          395.1000061035156
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1101-b",
+      "name": "邮 1101 乙 国内挂号印刷品收据",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1101 乙"
+        ]
+      },
+      "paper": {
+        "width": 100.0,
+        "height": 63.5
+      },
+      "recommended_paper_size_mm": {
+        "width": 100.0,
+        "height": 63.5
+      },
+      "paper_material": "白色收据纸",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=229",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=229"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "front_01": "寄达地",
+        "front_02": "收件人姓名",
+        "front_03": "重量",
+        "front_04": "资费"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "front_01",
+          "box": [
+            38.1,
+            25.4,
+            33.161,
+            2.293
+          ],
+          "size": 1.67
+        },
+        {
+          "type": "field",
+          "field": "front_02",
+          "box": [
+            43.568,
+            31.397,
+            23.636,
+            2.293
+          ],
+          "size": 1.67
+        },
+        {
+          "type": "field",
+          "field": "front_03",
+          "box": [
+            35.454,
+            37.394,
+            31.75,
+            2.293
+          ],
+          "size": 1.67
+        },
+        {
+          "type": "field",
+          "field": "front_04",
+          "box": [
+            35.454,
+            43.392,
+            31.926,
+            2.293
+          ],
+          "size": 1.67
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          229,
+          229
+        ],
+        "print_colors": "白纸黑字",
+        "physical_verified": true,
+        "print_policy": "overlay-only"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 229,
+        "clip_pt": [
+          82.9000015258789,
+          113.56666564941406,
+          314.76666259765625,
+          227.43333435058594
+        ]
+      },
+      {
+        "pdf_page": 229,
+        "clip_pt": [
+          82.56666564941406,
+          272.8999938964844,
+          314.1000061035156,
+          348.4333190917969
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1101-c",
+      "name": "邮 1101 丙 约投挂号条码签",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1101 丙"
+        ]
+      },
+      "paper": {
+        "width": 100.0,
+        "height": 63.5
+      },
+      "recommended_paper_size_mm": {
+        "width": 100.0,
+        "height": 63.5
+      },
+      "paper_material": "不干胶条码纸（用户给定）",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=230",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=230"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "destination": "寄达地",
+        "recipient": "收件人姓名",
+        "weight": "重量",
+        "fee": "资费"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "destination",
+          "box": [
+            44.0,
+            24.13,
+            19.0,
+            3.175
+          ],
+          "size": 2.29
+        },
+        {
+          "type": "field",
+          "field": "recipient",
+          "box": [
+            51.0,
+            31.75,
+            13.0,
+            3.175
+          ],
+          "size": 2.29
+        },
+        {
+          "type": "field",
+          "field": "weight",
+          "box": [
+            41.0,
+            40.005,
+            20.0,
+            3.175
+          ],
+          "size": 2.29
+        },
+        {
+          "type": "field",
+          "field": "fee",
+          "box": [
+            41.0,
+            47.625,
+            20.0,
+            3.175
+          ],
+          "size": 2.29
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          230,
+          230
+        ],
+        "print_colors": "红色＋黑色＋背黑",
+        "physical_verified": true,
+        "print_policy": "overlay-only"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 230,
+        "clip_pt": [
+          89.9000015258789,
+          107.9000015258789,
+          331.76666259765625,
+          262.4333190917969
+        ]
+      },
+      {
+        "pdf_page": 230,
+        "clip_pt": [
+          88.23332977294922,
+          323.8999938964844,
+          329.76666259765625,
+          478.4333190917969
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1106-a",
+      "name": "邮 1106 甲 普通包裹、快递包裹、标准特快邮件交寄单",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1106 甲"
+        ]
+      },
+      "paper": {
+        "width": 200.0,
+        "height": 140.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 200.0,
+        "height": 140.0
+      },
+      "paper_material": "书写纸／无碳复写纸（用户给定）",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=232",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=232"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "recipient": "收件人姓名",
+        "recipient_phone": "收件人电话",
+        "recipient_postcode": "收件人邮编",
+        "recipient_company": "收件人单位",
+        "recipient_address": "收件人地址",
+        "sender": "寄件人姓名",
+        "sender_phone": "寄件人电话",
+        "sender_postcode": "寄件人邮编",
+        "sender_company": "寄件人单位",
+        "sender_address": "寄件人地址",
+        "contents": "内件名称及数量"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "recipient",
+          "box": [
+            30.0,
+            33.6,
+            14.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "recipient_phone",
+          "box": [
+            56.0,
+            33.6,
+            20.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "recipient_postcode",
+          "box": [
+            88.0,
+            33.6,
+            14.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "recipient_company",
+          "box": [
+            36.0,
+            44.8,
+            66.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "recipient_address",
+          "box": [
+            36.0,
+            57.4,
+            64.0,
+            7.0
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "sender",
+          "box": [
+            30.0,
+            81.2,
+            14.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "sender_phone",
+          "box": [
+            56.0,
+            81.2,
+            20.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "sender_postcode",
+          "box": [
+            88.0,
+            81.2,
+            14.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "sender_company",
+          "box": [
+            36.0,
+            93.8,
+            66.0,
+            5.6
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "sender_address",
+          "box": [
+            36.0,
+            103.6,
+            64.0,
+            7.0
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "contents",
+          "box": [
+            106.0,
+            63.0,
+            28.0,
+            11.2
+          ],
+          "size": 3
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          232,
+          232
+        ],
+        "print_colors": "黑色图样",
+        "physical_verified": true,
+        "print_policy": "all"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 232,
+        "clip_pt": [
+          63.233333587646484,
+          105.0,
+          333.4333190917969,
+          277.4333190917969
+        ]
+      },
+      {
+        "pdf_page": 232,
+        "clip_pt": [
+          63.233333587646484,
+          295.5666809082031,
+          333.4333190917969,
+          468.0
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1106-b-parcel",
+      "name": "邮 1106 乙 普通包裹预制标签",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1106 乙",
+          "PA",
+          "KA",
+          "KH"
+        ]
+      },
+      "paper": {
+        "width": 76.0,
+        "height": 99.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 76.0,
+        "height": 99.0
+      },
+      "paper_material": "三防热敏不干胶纸（用户给定）",
+      "printer_type_hint": "热敏打印机",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=233"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。图注横向 76 mm（+1.5/−0.5），纵向 99 mm（±0.5）。"
+      },
+      "fields": {
+        "tracking_number": "邮件条码",
+        "recipient": "收件信息",
+        "sender": "寄件信息"
+      },
+      "fill_layer": [
+        {
+          "type": "barcode",
+          "field": "tracking_number",
+          "box": [
+            8.1,
+            12.0,
+            60,
+            20.7
+          ],
+          "encoding": "raw",
+          "symbology": "code128",
+          "minModule": 0.18
+        },
+        {
+          "type": "field",
+          "field": "recipient",
+          "box": [
+            4.0,
+            34.6,
+            68.0,
+            16.5
+          ],
+          "size": 3.0
+        },
+        {
+          "type": "field",
+          "field": "sender",
+          "box": [
+            4.0,
+            54.0,
+            68.0,
+            19.0
+          ],
+          "size": 3.0
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          233
+        ],
+        "print_colors": "黑字及中国邮政绿标",
+        "physical_verified": true,
+        "print_policy": "overlay-only"
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 233,
+        "clip_pt": [
+          132.23333740234375,
+          92.23332977294922,
+          268.4333190917969,
+          273.0
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1106-b-express",
+      "name": "邮 1106 乙 快递包裹标签（示例）",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1106 乙",
+          "PA",
+          "KA",
+          "KH"
+        ]
+      },
+      "paper": {
+        "width": 76.0,
+        "height": 99.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 76.0,
+        "height": 99.0
+      },
+      "paper_material": "三防热敏不干胶纸（用户给定）",
+      "printer_type_hint": "热敏打印机",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=233"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。图注横向 76 mm（+1.5/−0.5），纵向 99 mm（±0.5）。"
+      },
+      "fields": {
+        "sorting_code": "分拣码",
+        "recipient": "收件人信息",
+        "sender": "寄件人信息"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "sorting_code",
+          "box": [
+            4.56,
+            33.66,
+            66.88,
+            7.92
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "recipient",
+          "box": [
+            4.56,
+            53.46,
+            65.36,
+            10.89
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "sender",
+          "box": [
+            4.56,
+            69.3,
+            65.36,
+            7.92
+          ],
+          "size": 3
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          233
+        ],
+        "print_colors": "黑字及中国邮政绿标",
+        "physical_verified": true,
+        "print_policy": "reference"
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 233,
+        "clip_pt": [
+          92.56666564941406,
+          298.23333740234375,
+          206.1999969482422,
+          443.0
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1117",
+      "name": "邮 1117 国内邮政回执",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1117"
+        ]
+      },
+      "paper": {
+        "width": 150.0,
+        "height": 80.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 150.0,
+        "height": 80.0
+      },
+      "paper_material": "180 克双胶纸，左留 10 mm 加轧印线",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=236",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=236"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "front_01": "寄件人详细地址",
+        "front_02": "寄件人姓名"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "front_01",
+          "box": [
+            50.094,
+            34.396,
+            54.504,
+            3.175
+          ],
+          "size": 2.32
+        },
+        {
+          "type": "field",
+          "field": "front_02",
+          "box": [
+            42.686,
+            50.8,
+            61.912,
+            3.175
+          ],
+          "size": 2.32
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          236,
+          236
+        ],
+        "print_colors": "白纸红字（规范；保留 PDF 实际印色）",
+        "physical_verified": true,
+        "print_policy": "all"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 236,
+        "clip_pt": [
+          62.0,
+          97.23332977294922,
+          336.76666259765625,
+          210.76666259765625
+        ]
+      },
+      {
+        "pdf_page": 236,
+        "clip_pt": [
+          62.0,
+          237.0,
+          336.76666259765625,
+          366.0
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1120-dl",
+      "name": "邮 1120 保价信封 DL",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1120"
+        ]
+      },
+      "paper": {
+        "width": 220.0,
+        "height": 110.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 220.0,
+        "height": 110.0
+      },
+      "paper_material": "保价信封（材质未标）",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=237",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=237"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "insured_number": "保价号码"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "insured_number",
+          "box": [
+            196.68,
+            16.5,
+            15.84,
+            6.82
+          ],
+          "size": 3
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          237,
+          237
+        ],
+        "print_colors": "黑色尺图",
+        "physical_verified": true,
+        "print_policy": "reference"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 237,
+        "clip_pt": [
+          77.80000305175781,
+          117.0,
+          301.3999938964844,
+          232.0
+        ]
+      },
+      {
+        "pdf_page": 237,
+        "clip_pt": [
+          74.9000015258789,
+          282.70001220703125,
+          292.70001220703125,
+          394.3999938964844
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1120-c5",
+      "name": "邮 1120 保价信封 C5",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1120"
+        ]
+      },
+      "paper": {
+        "width": 229.0,
+        "height": 110.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 229.0,
+        "height": 110.0
+      },
+      "paper_material": "保价信封（材质未标）",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=237",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=237"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "insured_number": "保价号码"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "insured_number",
+          "box": [
+            204.726,
+            16.5,
+            16.488,
+            6.82
+          ],
+          "size": 3
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          237,
+          237
+        ],
+        "print_colors": "黑色尺图",
+        "physical_verified": true,
+        "print_policy": "reference"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 237,
+        "clip_pt": [
+          77.80000305175781,
+          117.0,
+          301.3999938964844,
+          232.0
+        ]
+      },
+      {
+        "pdf_page": 237,
+        "clip_pt": [
+          74.9000015258789,
+          282.70001220703125,
+          292.70001220703125,
+          394.3999938964844
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1120-c4",
+      "name": "邮 1120 保价信封 C4",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1120"
+        ]
+      },
+      "paper": {
+        "width": 324.0,
+        "height": 119.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 324.0,
+        "height": 119.0
+      },
+      "paper_material": "保价信封（材质未标）",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=237",
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=237"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "insured_number": "保价号码"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "insured_number",
+          "box": [
+            260.82,
+            17.85,
+            17.82,
+            7.378
+          ],
+          "size": 3
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          237,
+          237
+        ],
+        "print_colors": "黑色尺图",
+        "physical_verified": true,
+        "print_policy": "reference"
+      },
+      "back": {
+        "fill_layer": []
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 237,
+        "clip_pt": [
+          77.80000305175781,
+          117.0,
+          301.3999938964844,
+          232.0
+        ]
+      },
+      {
+        "pdf_page": 237,
+        "clip_pt": [
+          74.9000015258789,
+          282.70001220703125,
+          292.70001220703125,
+          394.3999938964844
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-1222",
+      "name": "邮 1222 代封纸",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮 1222"
+        ]
+      },
+      "paper": {
+        "width": 90.0,
+        "height": 40.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 90.0,
+        "height": 40.0
+      },
+      "paper_material": "不干胶封签（用户给定）",
+      "printer_type_hint": "按实际纸材和进纸能力选择",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=238"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。"
+      },
+      "fields": {
+        "sealing_staff": "代封人签名",
+        "supervisor": "主管人签名"
+      },
+      "fill_layer": [
+        {
+          "type": "field",
+          "field": "sealing_staff",
+          "box": [
+            20.7,
+            26.0,
+            22.5,
+            4.8
+          ],
+          "size": 3
+        },
+        {
+          "type": "field",
+          "field": "supervisor",
+          "box": [
+            56.7,
+            26.0,
+            22.5,
+            4.8
+          ],
+          "size": 3
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          238
+        ],
+        "print_colors": "黑字及中国邮政绿标",
+        "physical_verified": true,
+        "print_policy": "all"
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 238,
+        "clip_pt": [
+          93.23332977294922,
+          100.56666564941406,
+          303.76666259765625,
+          194.0
+        ]
+      }
+    ]
+  },
+  {
+    "document": {
+      "version": 2,
+      "units": "mm",
+      "id": "you-te-2001",
+      "name": "邮特 2001 国内特快专递 EMS 标准快递",
+      "category": "现行国内",
+      "catalog": {
+        "group": "domestic",
+        "era": "2021年7月版",
+        "number_prefixes": [
+          "邮特 2001"
+        ]
+      },
+      "paper": {
+        "width": 76.0,
+        "height": 100.0
+      },
+      "recommended_paper_size_mm": {
+        "width": 76.0,
+        "height": 100.0
+      },
+      "paper_material": "三防热敏不干胶纸（用户给定）",
+      "printer_type_hint": "热敏打印机",
+      "feed_edge": "short",
+      "provenance": {
+        "status": "official-original",
+        "operator": "china-post",
+        "source_sha256": "e3dd6494929537fef1e45ea6412da19dfc612bd7e1d671bf48b5065ab2b34ad0",
+        "sources": [
+          "国内邮件处理规则（试行）2021年7月版 (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf#page=270"
+        ],
+        "note": "底图直接取自本地标准，填空区是候选标定；页码为 PDF 页序。纸张尺寸为来源标注或用户给定。原图保留示例运单号与制版文字；四周标注 2 mm。图内各区标注高度为 24、9、14、8、13、3、21、3 mm，72 mm 为内栏宽，分栏 49／23 mm；图注黑体 10／6 磅。"
+      },
+      "fields": {
+        "tracking_number": "邮件条码",
+        "ems_row_1": "第一区",
+        "ems_row_2": "第二区",
+        "ems_row_3": "第三区",
+        "ems_row_4": "第四区",
+        "ems_main": "主栏",
+        "ems_right": "右栏"
+      },
+      "fill_layer": [
+        {
+          "type": "barcode",
+          "field": "tracking_number",
+          "box": [
+            2.2,
+            10.9,
+            71.6,
+            18.5
+          ],
+          "encoding": "domestic13",
+          "symbology": "code128",
+          "minModule": 0.19
+        },
+        {
+          "type": "field",
+          "field": "ems_row_1",
+          "box": [
+            3.3,
+            30.2,
+            69,
+            7.2
+          ],
+          "size": 3.53
+        },
+        {
+          "type": "field",
+          "field": "ems_row_2",
+          "box": [
+            3.3,
+            39.9,
+            69,
+            11.5
+          ],
+          "size": 3.53
+        },
+        {
+          "type": "field",
+          "field": "ems_row_3",
+          "box": [
+            3.3,
+            53.6,
+            69,
+            5.1
+          ],
+          "size": 2.12
+        },
+        {
+          "type": "field",
+          "field": "ems_row_4",
+          "box": [
+            3.3,
+            61.2,
+            69,
+            10.0
+          ],
+          "size": 3.53
+        },
+        {
+          "type": "field",
+          "field": "ems_main",
+          "box": [
+            3.3,
+            76.3,
+            45.5,
+            18.0
+          ],
+          "size": 2.12
+        },
+        {
+          "type": "field",
+          "field": "ems_right",
+          "box": [
+            52.3,
+            76.3,
+            20.3,
+            18.0
+          ],
+          "size": 2.12
+        }
+      ],
+      "standard": {
+        "pdf_pages": [
+          270
+        ],
+        "print_colors": "黑色标注图及示例运单号",
+        "physical_verified": true,
+        "print_policy": "overlay-only"
+      }
+    },
+    "sides": [
+      {
+        "pdf_page": 270,
+        "clip_pt": [
+          98.0,
+          82.0,
+          300.76666259765625,
+          363.76666259765625
+        ]
+      }
+    ]
+  }
+]

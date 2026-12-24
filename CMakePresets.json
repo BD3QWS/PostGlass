@@ -1,0 +1,41 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "vs2022",
+      "hidden": true,
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/out/build/${presetName}"
+    },
+    {
+      "name": "xp-x86",
+      "displayName": "Windows XP SP3 x86",
+      "inherits": "vs2022",
+      "architecture": "Win32",
+      "toolset": "v141_xp",
+      "cacheVariables": {
+        "POSTAL_XP": "ON",
+        "CMAKE_SYSTEM_VERSION": "10.0"
+      }
+    },
+    {
+      "name": "win-x64",
+      "displayName": "Windows 10/11 x64",
+      "inherits": "vs2022",
+      "architecture": "x64",
+      "toolset": "v143"
+    },
+    {
+      "name": "win-arm64",
+      "displayName": "Windows 11 native ARM64",
+      "inherits": "vs2022",
+      "architecture": "ARM64",
+      "toolset": "v143"
+    }
+  ],
+  "buildPresets": [
+    { "name": "xp-x86", "configurePreset": "xp-x86", "configuration": "Release" },
+    { "name": "win-x64", "configurePreset": "win-x64", "configuration": "Release" },
+    { "name": "win-arm64", "configurePreset": "win-arm64", "configuration": "Release" }
+  ]
+}
