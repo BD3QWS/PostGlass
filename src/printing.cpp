@@ -165,6 +165,7 @@ PageRender PrintProfiles::page(PrintMode mode, const std::wstring& printer, bool
     Calibration device;
     const auto position = devices.find(printer);
     if (position != devices.end()) device = position->second;
+    // 校准叠加规则：全局偏移与单打印机偏移相加（0.1 mm 为单位，右/下为正）；X/Y 缩放比例分别相乘。
     return {mode, preview, false, (global.xTenths + device.xTenths) / 10.0f,
             (global.yTenths + device.yTenths) / 10.0f,
             global.xScaleTenths / 1000.0f * device.xScaleTenths / 1000.0f,

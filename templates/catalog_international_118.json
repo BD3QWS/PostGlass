@@ -1,0 +1,1210 @@
+{
+  "title": "国际及台港澳 118 种单式总目录",
+  "source": "国际及台港澳邮件处理规则（2022版） (中国邮政集团有限公司) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "source_sha256": "f8a4e48be71cd55a3135d0170bbb23436a1ff3e8c64db724bd7a6f791e3d8fc2",
+  "appendix": 19,
+  "pdf_pages": [
+    140,
+    141,
+    142,
+    143
+  ],
+  "printed_pages": [
+    133,
+    134,
+    135,
+    136
+  ],
+  "entries": [
+    {
+      "index": 1,
+      "domestic_code": "邮 2101",
+      "international_code": "CN07",
+      "name": "国际邮件回执",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 2,
+      "domestic_code": "邮 2102",
+      "international_code": null,
+      "name": "国际、台港澳挂号函件／保价函件收据",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 3,
+      "domestic_code": "邮 2103",
+      "international_code": "CN23",
+      "name": "报关单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 4,
+      "domestic_code": "邮 2107 甲",
+      "international_code": "CN04",
+      "name": "国际挂号函件条码标签",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[已原件入库]",
+      "template_id": "int-2022-cn04",
+      "artwork_pdf_page": 23,
+      "physical_dimensions_verified": false,
+      "print_policy": "reference"
+    },
+    {
+      "index": 5,
+      "domestic_code": "邮 2104",
+      "international_code": "CP72",
+      "name": "国际（地区）包裹多联单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 6,
+      "domestic_code": "邮 2107 甲",
+      "international_code": "CN04",
+      "name": "国家挂号函件条码标签",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 7,
+      "domestic_code": "邮 2108",
+      "international_code": "CP73",
+      "name": "国家包裹条码标签",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 8,
+      "domestic_code": "邮 2109",
+      "international_code": null,
+      "name": "国际保价邮件标签",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 9,
+      "domestic_code": "邮 2111",
+      "international_code": null,
+      "name": "国际航空标签",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[已原件入库]",
+      "template_id": "int-2022-you-2111",
+      "artwork_pdf_page": 22,
+      "physical_dimensions_verified": true,
+      "print_policy": "all"
+    },
+    {
+      "index": 10,
+      "domestic_code": "邮 2113",
+      "international_code": "CN22",
+      "name": "报关签条",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 11,
+      "domestic_code": "邮 2116",
+      "international_code": "CP92",
+      "name": "装寄报关文件等封套",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 12,
+      "domestic_code": "邮 1616",
+      "international_code": null,
+      "name": "退还／补收邮费收据",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null,
+      "related_edition_template_id": "you-1616"
+    },
+    {
+      "index": 13,
+      "domestic_code": "邮 2120",
+      "international_code": null,
+      "name": "收寄国际挂号函件清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 14,
+      "domestic_code": "邮 2121",
+      "international_code": null,
+      "name": "收寄国际包裹清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 15,
+      "domestic_code": "邮 2122",
+      "international_code": null,
+      "name": "盲人邮件标签",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[已原件入库]",
+      "template_id": "int-2022-you-2122",
+      "artwork_pdf_page": 21,
+      "physical_dimensions_verified": true,
+      "print_policy": "all"
+    },
+    {
+      "index": 16,
+      "domestic_code": "邮 2201",
+      "international_code": "CN31",
+      "name": "封发函件总包清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 17,
+      "domestic_code": "邮 2201 甲",
+      "international_code": "CN32",
+      "name": "封发大宗函件总包清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 18,
+      "domestic_code": "邮 2202 甲",
+      "international_code": "CN33",
+      "name": "封发挂号函件清单（40 格）",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 19,
+      "domestic_code": "邮 2202 乙",
+      "international_code": "CN33",
+      "name": "封发挂号函件清单（6 格）",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 20,
+      "domestic_code": "邮 2204",
+      "international_code": "CP88",
+      "name": "封发包裹特别清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 21,
+      "domestic_code": "邮 2205",
+      "international_code": "CP87",
+      "name": "封发航空包裹清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 22,
+      "domestic_code": "邮 2206",
+      "international_code": "CN16",
+      "name": "封发保价函件清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 23,
+      "domestic_code": "邮 2207",
+      "international_code": "CN65",
+      "name": "散寄航空函件重量清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 24,
+      "domestic_code": "邮 2209",
+      "international_code": "CN44",
+      "name": "试单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 25,
+      "domestic_code": "邮 2210",
+      "international_code": "CN53",
+      "name": "总包函件件数和邮袋重量清单",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 26,
+      "domestic_code": "邮 2212 甲",
+      "international_code": "CN26",
+      "name": "水陆路平常信函明信片捆把签条",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 27,
+      "domestic_code": "邮 2212 乙",
+      "international_code": "CN26",
+      "name": "水陆路平常其他函件捆把签条",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 28,
+      "domestic_code": "邮 2212 丙",
+      "international_code": "CN26",
+      "name": "水陆路挂号函件捆把签条",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 29,
+      "domestic_code": "邮 2213 甲",
+      "international_code": "CN25",
+      "name": "航空平常信函明信片捆把签条",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 30,
+      "domestic_code": "邮 2213 乙",
+      "international_code": "CN25",
+      "name": "航空平常其他函件捆把签条",
+      "catalogue_pdf_page": 140,
+      "catalogue_printed_page": 133,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 31,
+      "domestic_code": "邮 2213 丙",
+      "international_code": "CN25",
+      "name": "航空挂号函件捆把签条",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 32,
+      "domestic_code": "邮 2213 丁",
+      "international_code": "CN25",
+      "name": "散寄经转航空平常信函、明信片捆把签条",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 33,
+      "domestic_code": "邮 2213 戊",
+      "international_code": "CN25",
+      "name": "散寄经转航空其他函件捆把签条",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 34,
+      "domestic_code": "邮 2213 己",
+      "international_code": "CN25",
+      "name": "散寄经转航空挂号函件捆把签条",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 35,
+      "domestic_code": "邮 2214",
+      "international_code": null,
+      "name": "国际保价函件套签",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 36,
+      "domestic_code": "邮 2215",
+      "international_code": "CN34",
+      "name": "国际水陆路平常信函明信片袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 37,
+      "domestic_code": "邮 2216",
+      "international_code": "CN34",
+      "name": "国际水陆路平常其他函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 38,
+      "domestic_code": "邮 2215 甲",
+      "international_code": "CN34",
+      "name": "国际水陆路大宗函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 39,
+      "domestic_code": "邮 2217",
+      "international_code": "CN34",
+      "name": "国际水陆路挂号函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 40,
+      "domestic_code": "邮 2218 甲",
+      "international_code": "CN35",
+      "name": "国际航空平常信函明信片袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 41,
+      "domestic_code": "邮 2218 乙",
+      "international_code": "CN35",
+      "name": "国际航空平常其他函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 42,
+      "domestic_code": "邮 2218 丙",
+      "international_code": "CN35",
+      "name": "国际航空空袋袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 43,
+      "domestic_code": "邮 2219",
+      "international_code": "CN35",
+      "name": "国际航空挂号函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 44,
+      "domestic_code": "邮 2218 丁",
+      "international_code": "CN36",
+      "name": "国际航空平常大宗函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 45,
+      "domestic_code": "邮 2219 甲",
+      "international_code": "CN36",
+      "name": "国际空运水陆路挂号函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 46,
+      "domestic_code": "邮 2219 乙",
+      "international_code": "CN36",
+      "name": "国际空运水陆路平常信函明信片袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 47,
+      "domestic_code": "邮 2219 丙",
+      "international_code": "CN36",
+      "name": "国际空运水陆路平常其他函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 48,
+      "domestic_code": "邮 2219 戊",
+      "international_code": "CN36",
+      "name": "国际空运水陆路大宗函件袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 49,
+      "domestic_code": "邮 2219 丁",
+      "international_code": "CN42",
+      "name": "直接换机转运袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 50,
+      "domestic_code": "邮 2220",
+      "international_code": "CP83",
+      "name": "国际水陆路包裹袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 51,
+      "domestic_code": "邮 2207",
+      "international_code": "CP84",
+      "name": "国际航空包裹袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 52,
+      "domestic_code": "邮 2221 甲",
+      "international_code": "CP85",
+      "name": "国际空运水陆路包裹袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 53,
+      "domestic_code": "邮 2222",
+      "international_code": "CN34",
+      "name": "国际水陆路空袋袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 54,
+      "domestic_code": "邮 2224",
+      "international_code": null,
+      "name": "关单袋牌",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 55,
+      "domestic_code": "邮 2225",
+      "international_code": null,
+      "name": "封发函件总包清单封套",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 56,
+      "domestic_code": "邮 2226 甲",
+      "international_code": null,
+      "name": "封发包裹清单封套（大）",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 57,
+      "domestic_code": "邮 2226 乙",
+      "international_code": null,
+      "name": "封发包裹清单封套（小）",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 58,
+      "domestic_code": "邮 2227",
+      "international_code": null,
+      "name": "挂号函件封套",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 59,
+      "domestic_code": "邮 2228",
+      "international_code": null,
+      "name": "挂号函件封签",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 60,
+      "domestic_code": "邮 2230",
+      "international_code": "CP77",
+      "name": "资费清单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 61,
+      "domestic_code": "邮 2231",
+      "international_code": "CN45",
+      "name": "寄发 CN38、CN41 和 CN47 路单封套",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 62,
+      "domestic_code": "邮 2232",
+      "international_code": null,
+      "name": "封发国际保价函件清单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 63,
+      "domestic_code": "邮 2232",
+      "international_code": null,
+      "name": "封发国际挂号函件清单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 64,
+      "domestic_code": "邮 2234",
+      "international_code": null,
+      "name": "封发国际包裹清单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 65,
+      "domestic_code": "邮 2301 甲",
+      "international_code": "CN37",
+      "name": "收发水陆路邮件总包路单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 66,
+      "domestic_code": "邮 2301 乙",
+      "international_code": "CN41",
+      "name": "收发空运水陆路邮件总包路单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 67,
+      "domestic_code": "邮 2302",
+      "international_code": "CN38",
+      "name": "收发航空邮件总包路单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 68,
+      "domestic_code": "邮 2304",
+      "international_code": "CN47",
+      "name": "收发空邮袋总包路单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 69,
+      "domestic_code": "邮 1301 丁",
+      "international_code": null,
+      "name": "收发国际邮件总包路单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 70,
+      "domestic_code": "邮 2401",
+      "international_code": "CN43",
+      "name": "互换函件总包验单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 71,
+      "domestic_code": "邮 2402",
+      "international_code": "CP78",
+      "name": "包裹验单",
+      "catalogue_pdf_page": 141,
+      "catalogue_printed_page": 134,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 72,
+      "domestic_code": "邮 2406",
+      "international_code": null,
+      "name": "接收国际邮件总包时发现损坏及不正常情况记录单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 73,
+      "domestic_code": "邮 2408",
+      "international_code": "CN13",
+      "name": "扣留邮件通知单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 74,
+      "domestic_code": "邮 2501 甲",
+      "international_code": "CN66",
+      "name": "航空总包和空运水陆路总包重量清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 75,
+      "domestic_code": "邮 2501 乙",
+      "international_code": "CN55",
+      "name": "接收函件总包重量清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 76,
+      "domestic_code": "邮 2502",
+      "international_code": "CN67",
+      "name": "散寄航空函件重量汇总清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 77,
+      "domestic_code": "邮 2503 乙",
+      "international_code": "CP94",
+      "name": "航空包裹应收应付运费对照表",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 78,
+      "domestic_code": "邮 2504",
+      "international_code": "CN56",
+      "name": "接收函件总包重量汇总清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 79,
+      "domestic_code": "邮 2505",
+      "international_code": "CN48",
+      "name": "补偿金细账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 80,
+      "domestic_code": "邮 2506",
+      "international_code": "CN51",
+      "name": "航空邮件细账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 81,
+      "domestic_code": "邮 2507",
+      "international_code": "CN03",
+      "name": "兑换回信券特别清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 82,
+      "domestic_code": "邮 2508",
+      "international_code": "CN52",
+      "name": "总账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 83,
+      "domestic_code": "邮 2210 乙",
+      "international_code": "CN54",
+      "name": "修改机制函件汇总清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 84,
+      "domestic_code": "邮 2710 丙",
+      "international_code": "CN54bis",
+      "name": "修改机制年度汇总清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 85,
+      "domestic_code": "邮 2509",
+      "international_code": "CN57",
+      "name": "接收大宗函件账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 86,
+      "domestic_code": "邮 2510",
+      "international_code": "CN58",
+      "name": "大宗函件终端费账单汇总清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 87,
+      "domestic_code": "邮 2511",
+      "international_code": "CN61",
+      "name": "终端费细账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 88,
+      "domestic_code": "邮 2511 甲",
+      "international_code": "CN61bis",
+      "name": "终端费调整细账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 89,
+      "domestic_code": "邮 2512",
+      "international_code": "CN62",
+      "name": "转运费细账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 90,
+      "domestic_code": "邮 2513",
+      "international_code": "CN63",
+      "name": "转运费清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 91,
+      "domestic_code": "邮 2514",
+      "international_code": "CN64",
+      "name": "终端费清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 92,
+      "domestic_code": "邮 2514 甲",
+      "international_code": "CN64bis",
+      "name": "质量基金细账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 93,
+      "domestic_code": "邮 2515",
+      "international_code": "CP75",
+      "name": "包裹细账单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 94,
+      "domestic_code": "邮 2516",
+      "international_code": "CN09",
+      "name": "寄发国际商业回函清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 95,
+      "domestic_code": "邮 2517",
+      "international_code": "CN10",
+      "name": "寄发国际商业回函汇总清单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 96,
+      "domestic_code": "邮 2602",
+      "international_code": "CN08",
+      "name": "查单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 97,
+      "domestic_code": "邮 2606",
+      "international_code": "CN17",
+      "name": "撤回邮件、修改更正名址申请书",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 98,
+      "domestic_code": "邮 2608",
+      "international_code": "CN15",
+      "name": "国际邮件退回批条",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 99,
+      "domestic_code": "邮 2609",
+      "international_code": null,
+      "name": "代收税款邮件标签",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 100,
+      "domestic_code": "邮 2611",
+      "international_code": null,
+      "name": "邮政公事信封",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 101,
+      "domestic_code": "邮 2613",
+      "international_code": null,
+      "name": "国际邮件代封纸",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 102,
+      "domestic_code": "邮 2615",
+      "international_code": null,
+      "name": "收取退包费通知单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 103,
+      "domestic_code": "邮 2602 甲",
+      "international_code": "CN21",
+      "name": "转寄 CN08 查单通知单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 104,
+      "domestic_code": "邮 2407",
+      "international_code": "CN18",
+      "name": "关于未收到（或收到）邮件的声明",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 105,
+      "domestic_code": "邮 2403",
+      "international_code": "CN24",
+      "name": "保价函件／包裹记录单",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 106,
+      "domestic_code": "邮 2201T",
+      "international_code": null,
+      "name": "封发函件总包清单（台湾）",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 107,
+      "domestic_code": "邮 2202T",
+      "international_code": null,
+      "name": "封发挂号函件清单（台湾）",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 108,
+      "domestic_code": "邮 2218T 甲",
+      "international_code": null,
+      "name": "航空平常信函明信片袋牌（台湾）",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 109,
+      "domestic_code": "邮 2218T 乙",
+      "international_code": null,
+      "name": "航空平常其他函件袋牌（台湾）",
+      "catalogue_pdf_page": 142,
+      "catalogue_printed_page": 135,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 110,
+      "domestic_code": "邮 2218T 丙",
+      "international_code": null,
+      "name": "航空空袋袋牌（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 111,
+      "domestic_code": "邮 2302T",
+      "international_code": null,
+      "name": "收发航空邮件总包路单（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 112,
+      "domestic_code": "邮 2401T",
+      "international_code": null,
+      "name": "互换函件总包验单（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 113,
+      "domestic_code": "邮 2602T",
+      "international_code": null,
+      "name": "查单（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 114,
+      "domestic_code": "邮 2407T",
+      "international_code": null,
+      "name": "关于未收到（或收到）邮件的声明书（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 115,
+      "domestic_code": "邮 2610T",
+      "international_code": null,
+      "name": "简函纸（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 116,
+      "domestic_code": "邮 2219T",
+      "international_code": null,
+      "name": "航空挂号函件袋牌（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 117,
+      "domestic_code": "邮 2301T",
+      "international_code": null,
+      "name": "水陆路邮件总包路单（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    },
+    {
+      "index": 118,
+      "domestic_code": "邮 2205T",
+      "international_code": null,
+      "name": "包裹清单（台湾）",
+      "catalogue_pdf_page": 143,
+      "catalogue_printed_page": 136,
+      "status": "[待补充官方原件扫描图]",
+      "template_id": null
+    }
+  ]
+}

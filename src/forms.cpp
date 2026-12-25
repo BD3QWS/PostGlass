@@ -4,6 +4,7 @@
 #include <fcntl.h>
 #include "barcode.hpp"
 #include "qrcodegen.hpp"
+#include "ocrb_glyphs.inc"
 
 #include <algorithm>
 #include <cmath>
@@ -50,6 +51,18 @@ RectF rect(const Json& n) {
     const auto& b = n.at("box");
     require(b.is_array() && b.size() == 4, "box needs four values");
     return {number(b[0], 0, 2000), number(b[1], 0, 2000), number(b[2], 0.1f, 2000), number(b[3], 0.1f, 2000)};
+}
+
+Color parseHexColor(const std::string& hex) {
+    require(hex.size() == 7 && hex[0] == '#', "field color must be #RRGGBB");
+    auto nibble = [](char c) -> unsigned {
+        if (c >= '0' && c <= '9') return unsigned(c - '0');
+        if (c >= 'a' && c <= 'f') return unsigned(c - 'a' + 10);
+        if (c >= 'A' && c <= 'F') return unsigned(c - 'A' + 10);
+        throw std::invalid_argument("field color must be #RRGGBB");
+    };
+    auto byte = [&](size_t i) -> BYTE { return static_cast<BYTE>((nibble(hex[i]) << 4) | nibble(hex[i + 1])); };
+    return Color(255, byte(1), byte(3), byte(5));
 }
 
 void validate(const Json& doc) {
@@ -145,10 +158,17 @@ void validate(const Json& doc) {
         }
         if (n.contains("format")) {
             const auto format = n.at("format").get<std::string>();
-            require(type == "field" && (format == "cn04-s10" || format == "s10" || format == "domestic-reg" || format == "ibrs-licence"),
+            require(type == "field" && (format == "cn04-s10" || format == "cn04-s10-stub" || format == "s10" || format == "domestic-reg" || format == "ibrs-licence"),
                     "unsupported field format");
         }
+        if (n.contains("color")) {
+            require(type == "field" && n.at("color").is_string(), "unsupported field color");
+            parseHexColor(n.at("color").get<std::string>());
+        }
         if (n.contains("bold")) n.at("bold").get<bool>();
+        if (n.contains("spread")) n.at("spread").get<bool>();
+        if (n.contains("scale_x")) { require(type == "field", "scale_x only on field"); number(n.at("scale_x"), 0.5f, 1.5f); }
+        if (n.contains("space_scale")) { require(type == "field", "space_scale only on field"); number(n.at("space_scale"), 0.3f, 2.5f); }
         if (n.contains("align")) {
             const auto align = n.at("align").get<std::string>();
             require(align == "left" || align == "center" || align == "right", "invalid text alignment");
@@ -168,7 +188,66 @@ void validate(const Json& doc) {
     if (doc.contains("back")) checkSide(doc.at("back"));
 }
 
+bool drawOcrbVector(Graphics& g, const std::wstring& value, const RectF& b, const Json& n, Color color) {
+    if (value.empty()) return true;
+    for (wchar_t ch : value) {
+        if (ch < 32 || ch > 126) return false;
+    }
+    float capH = (std::min)(n.value("size", 3.0f), b.Height * 0.90f);
+    const float scaleX = n.value("scale_x", 1.0f);
+    const float spaceScale = n.value("space_scale", 1.0f);
+    float sumAdv = 0.0f;
+    for (wchar_t ch : value) {
+        const float a = ocrbGlyphs[ch - 32].adv;
+        sumAdv += (ch == L' ') ? (a * spaceScale) : a;
+    }
+    if (sumAdv <= 0.0f) return false;
+    if (sumAdv * capH * scaleX > b.Width) capH *= (b.Width / (sumAdv * capH * scaleX));
+    float extra = 0.0f;
+    if (n.value("spread", false) && value.size() >= 2) {
+        extra = (b.Width - sumAdv * capH * scaleX) / float(value.size() - 1);
+        extra = (std::max)(0.0f, (std::min)(extra, capH * 0.65f));
+    }
+    const float totalW = sumAdv * capH * scaleX + extra * (value.size() > 1 ? float(value.size() - 1) : 0.0f);
+    const auto align = n.value("align", "left");
+    float curX = align == "center" ? b.X + (b.Width - totalW) * 0.5f :
+                 align == "right"  ? b.GetRight() - totalW : b.X;
+    const float baseY = b.Y + (b.Height + capH) * 0.5f;
+    GraphicsPath path(FillModeAlternate);
+    for (wchar_t ch : value) {
+        const auto& gl = ocrbGlyphs[ch - 32];
+        float px = curX, py = baseY, sx = curX, sy = baseY;
+        for (unsigned k = 0; k < gl.count; ++k) {
+            const auto& c = ocrbCmds[gl.offset + k];
+            if (c.op == 0) {
+                path.StartFigure();
+                px = sx = curX + c.x1 * capH * scaleX;
+                py = sy = baseY - c.y1 * capH;
+            } else if (c.op == 1) {
+                const float nx = curX + c.x1 * capH * scaleX, ny = baseY - c.y1 * capH;
+                path.AddLine(px, py, nx, ny);
+                px = nx; py = ny;
+            } else if (c.op == 2) {
+                const float x1 = curX + c.x1 * capH * scaleX, y1 = baseY - c.y1 * capH;
+                const float x2 = curX + c.x2 * capH * scaleX, y2 = baseY - c.y2 * capH;
+                const float x3 = curX + c.x3 * capH * scaleX, y3 = baseY - c.y3 * capH;
+                path.AddBezier(px, py, x1, y1, x2, y2, x3, y3);
+                px = x3; py = y3;
+            } else if (c.op == 3) {
+                path.CloseFigure();
+                px = sx; py = sy;
+            }
+        }
+        curX += ((ch == L' ') ? gl.adv * spaceScale : gl.adv) * capH * scaleX + extra;
+    }
+    SolidBrush brush(color);
+    if (pgvec::active) pgvec::fill(g, &brush, &path);
+    else g.FillPath(&brush, &path);
+    return true;
+}
+
 void text(Graphics& g, const std::wstring& value, const RectF& b, const Json& n, Color color = Color(0xff111111)) {
+    if (n.value("font", "") == "OCR-B" && drawOcrbVector(g, value, b, n, color)) return;
     const auto requestedName = wide(n.value("font", "Microsoft YaHei"));
     FontFamily requested(requestedName.c_str());
     FontFamily family(L"Microsoft YaHei");
@@ -221,8 +300,13 @@ std::string formattedField(const Json& n, std::string value) {
     const auto format = n.value("format", "");
     if (format == "cn04-s10") {
         value = cn04Number(value);
-        return value.substr(0, 2) + " " + value.substr(2, 2) + " " + value.substr(4, 3) + " " +
-               value.substr(7, 3) + " " + value.substr(10, 1) + " " + value.substr(11);
+        return value.substr(0, 2) + "  " + value.substr(2, 2) + " " + value.substr(4, 3) + " " +
+               value.substr(7, 3) + "  " + value.substr(10, 1) + "  " + value.substr(11);
+    }
+    if (format == "cn04-s10-stub") {
+        value = cn04Number(value);
+        return value.substr(0, 2) + "   " + value.substr(2, 2) + " " + value.substr(4, 3) + " " +
+               value.substr(7, 3) + "   " + value.substr(10, 1) + "    " + value.substr(11);
     }
     if (format == "s10") {
         if (value.size() == 12) value = completeS10(value.substr(0, 2), value.substr(2, 8), value.substr(10, 2));
@@ -745,6 +829,7 @@ std::vector<std::wstring> renderForm(Graphics& g, const Form& form, const Values
         }
         return issues;
     }
+    // 毫米坐标引擎入口：拼版模式下递归逐格绘制；单格模式下依次叠加纸色、SVG底图、机打/填空层与日戳/副戳。
     pgvec::Clip clip(settings.offsetX,settings.offsetY,form.width()*settings.scaleX,form.height()*settings.scaleY);
     const auto state = g.Save();
     g.SetClip(RectF{0, 0, settings.placement.anchor ? settings.sheetWidth : form.width(),
@@ -893,15 +978,16 @@ std::vector<std::wstring> renderForm(Graphics& g, const Form& form, const Values
                         text(g, wide(value.substr(i,1)), {b.X + i * pitch,b.Y,cell,b.Height}, centered);
                 } else {
                     const auto format=n.value("format","");
-                    const bool segmented=custom&&(format=="s10"||format=="cn04-s10")&&validS10(value);
+                    const bool segmented=custom&&(format=="s10"||format=="cn04-s10"||format=="cn04-s10-stub")&&validS10(value);
                     const auto content=wide(segmented?formattedField(Json{{"format","s10"}},value):custom?value:formattedField(n,value));
+                    const Color ink=n.contains("color")?parseHexColor(n.at("color").get<std::string>()):Color(0xff111111);
                     const auto group=form.document.value("catalog",Json::object()).value("group","");
                     if(!n.contains("font")&&(group=="historical"||group=="international")){
                         auto style=n;
                         const bool latin=std::all_of(content.begin(),content.end(),[](wchar_t c){return c<128;});
                         style["font"]=group=="historical"?(latin?"Times New Roman":"FangSong"):(latin?"Arial":"SimSun");
-                        text(g,content,b,style);
-                    }else text(g,content,b,n);
+                        text(g,content,b,style,ink);
+                    }else text(g,content,b,n,ink);
                 }
             }
             catch (const std::exception&) {
@@ -1019,6 +1105,7 @@ void renderPrinterPage(HDC dc, const Form& form, const Values& values, float dx,
 }
 
 void renderPrinterPage(HDC dc, const Form& form, const Values& values, const PageRender& settings) {
+    // 将设备物理硬边距归零后，按设备 X/Y DPI 与 25.4 mm/in 将毫米坐标直接映射到打印 DC。
     const float sx = GetDeviceCaps(dc, LOGPIXELSX) / 25.4f, sy = GetDeviceCaps(dc, LOGPIXELSY) / 25.4f;
     require(sx > 0 && sy > 0, "无法读取打印机 DPI");
     Graphics g(dc);

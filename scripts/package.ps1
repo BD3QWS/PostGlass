@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()]
 param(
     [string]$Makensis = 'makensis.exe',
-    [string]$Version = '0.9.37',
+    [string]$Version = '',
     [string]$X86 = 'out/build/xp-x86/Release/PostalLabelStudio.exe',
     [string]$X64 = 'out/build/win-x64/Release/PostalLabelStudio.exe',
     [string]$Arm64 = 'out/build/win-arm64/Release/PostalLabelStudio.exe',
@@ -37,6 +37,9 @@ function Get-Payload([string]$Path, [int]$Machine, [switch]$Xp) {
 
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..')
 try {
+    if ([string]::IsNullOrWhiteSpace($Version)) {
+        $Version = (Get-Content -LiteralPath 'VERSION' -TotalCount 1).Trim()
+    }
     if ($Version -notmatch '^[0-9]{1,5}[.][0-9]{1,5}[.][0-9]{1,5}$') {
         throw 'Version must have three numeric components.'
     }

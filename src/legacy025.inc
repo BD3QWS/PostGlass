@@ -1,3 +1,4 @@
+// 由脚本自动生成的内嵌资源数据，请勿手动修改。
 // Unmodified 0.9.25 NSIS payload: relative path, bytes, CRC32
 {L"atlas/001.cpform",58947,0x9db4ce7eu},
 {L"atlas/002.cpform",54527,0x994aba97u},

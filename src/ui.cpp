@@ -294,8 +294,13 @@ struct FillEditor {
         if(n.contains("digit_pitch")){
             hint=L"输入 "+std::to_wstring(n.value("cell_count",6))+L" 位，逐格打印。";
             if(n.value("cell_count",6)==18)hint+=L"允许末位 X。";
-        }else if(key=="local_note"||key=="back_note")hint=L"固定图样无原生填写栏。可在预留空处套印简短标记，建议先核对位置。";
+        }else if(key=="batch_code")hint=L"可选印制批号（如 XY12109 062 010628 / SY08013 144 010307 / XD11055  275  010603）。留空为纯色边条。";
+        else if(key=="local_note"||key=="back_note")hint=L"固定图样无原生填写栏。可在预留空处套印简短标记，建议先核对位置。";
         if(n.at("type")=="barcode")hint=L"输入条码号码，应用后请核对预览。";
+        const auto pRule=n.value("postal_rule","");
+        if(pRule=="letter")hint=L"国内挂号信函：支持 XA–XZ 开头+8位流水+校验位+省码（如 XA/XB/XC/XD），或 59 开头 15 位数字。";
+        else if(pRule=="print")hint=L"国内挂号印刷品：支持 SA–SZ 开头+8位流水+校验位+省码（常用 SA 营业、SB 大宗）。";
+        else if(pRule=="cn04-s10")hint=L"国际挂号函件（UPU S10）：支持 RA–RZ 开头+8位流水+校验位+CN（常用 RR/RA/RC 等）。";
         const bool number=!n.value("postal_rule","").empty();
         const bool available=numberIndex()>=0;
         SetDlgItemTextW(d,1191,number?L"生成单号":available?L"转到单号栏":L"无单号规则");
@@ -424,7 +429,8 @@ INT_PTR CALLBACK fillDialog(HWND d,UINT msg,WPARAM w,LPARAM l){
                     input = postal::completeDomestic13((rule=="plain"?"70":"88") + ten, "mod10-31");
                 }else{
                     auto start=std::to_string(100000000+(GetTickCount()+seq++)%100000000).substr(1);
-                    auto prefix=rule=="ems"?"EE":rule=="insured"?"VV":rule=="print"?"SA":rule=="parcel"?"PA":rule=="letter"?"XA":"RR";
+                    const auto fid=state->form.document.value("id","");
+                    auto prefix=fid=="hd-322"?"XB":fid=="hd-323"?"SB":rule=="ems"?"EE":rule=="insured"?"VV":rule=="print"?"SA":rule=="parcel"?"PA":rule=="letter"?"XA":"RR";
                     input=prefix+start+((rule=="print"||rule=="letter"||rule=="parcel")?"11":"CN");
                 }
             }

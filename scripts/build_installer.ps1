@@ -11,9 +11,8 @@ param(
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..')
 try {
-    $versionMatch = Select-String -LiteralPath 'CMakeLists.txt' -Pattern 'project\(PostalLabelStudio VERSION ([0-9]+\.[0-9]+\.[0-9]+) ' | Select-Object -First 1
-    if (!$versionMatch) { throw 'PostGlass project version is missing.' }
-    $version = $versionMatch.Matches[0].Groups[1].Value
+    $version = (Get-Content -LiteralPath 'VERSION' -TotalCount 1).Trim()
+    if ($version -notmatch '^[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$') { throw 'PostGlass VERSION file is missing or invalid.' }
 
     function Build-Payload([string]$Preset, [string]$Provided) {
         if ($Provided) { return (Resolve-Path -LiteralPath $Provided).Path }

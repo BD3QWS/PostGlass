@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.23)
-project(PostalLabelStudio VERSION 0.9.37 LANGUAGES CXX RC)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" POSTGLASS_VERSION LIMIT_COUNT 1)
+string(STRIP "${POSTGLASS_VERSION}" POSTGLASS_VERSION)
+project(PostalLabelStudio VERSION ${POSTGLASS_VERSION} LANGUAGES CXX RC)
 
 if(NOT WIN32)
     message(FATAL_ERROR "PostalLabelStudio targets Windows only.")
@@ -86,14 +88,17 @@ if(MINGW)
     set_property(SOURCE resources/app.rc APPEND PROPERTY COMPILE_OPTIONS "-c65001")
 endif()
 
-# Copy distribution templates alongside the executable for the runtime filesystem catalogue.
-add_custom_target(PostalTemplateFiles ALL
-    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${PROJECT_SOURCE_DIR}/atlas" "$<TARGET_FILE_DIR:PostalLabelStudio>/atlas"
-    COMMAND "${CMAKE_COMMAND}" "-DSOURCE=${PROJECT_SOURCE_DIR}/templates"
-        "-DDESTINATION=$<TARGET_FILE_DIR:PostalLabelStudio>/templates"
-        -P "${PROJECT_SOURCE_DIR}/scripts/copy_templates.cmake"
-    VERBATIM)
-add_dependencies(PostalLabelStudio PostalTemplateFiles)
+# Copy distribution templates alongside the executable when template pack is present.
+# After a fresh slim git clone, run: powershell -ExecutionPolicy Bypass -File scripts/fetch_templates.ps1
+if(EXISTS "${PROJECT_SOURCE_DIR}/atlas/018.cpform")
+    add_custom_target(PostalTemplateFiles ALL
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory "${PROJECT_SOURCE_DIR}/atlas" "$<TARGET_FILE_DIR:PostalLabelStudio>/atlas"
+        COMMAND "${CMAKE_COMMAND}" "-DSOURCE=${PROJECT_SOURCE_DIR}/templates"
+            "-DDESTINATION=$<TARGET_FILE_DIR:PostalLabelStudio>/templates"
+            -P "${PROJECT_SOURCE_DIR}/scripts/copy_templates.cmake"
+        VERBATIM)
+    add_dependencies(PostalLabelStudio PostalTemplateFiles)
+endif()
 
 if(POSTAL_FORM_TESTS)
     add_executable(HistoryProbe EXCLUDE_FROM_ALL tests/history_probe.cpp src/glass.cpp src/history.cpp src/backup.cpp src/printing.cpp

@@ -1,0 +1,5 @@
+OCR-B Outline Font (ocrb10.otf)
+Source: CTAN fonts/ocr-b-outline (https://www.ctan.org/pkg/ocr-b-outline)
+Original METAFONT design: Norbert Schwarz
+Outline conversion (OpenType): Zdenek Wagner
+Notice: "you may freely use, modify, and/or distribute any of these files or the resulting fonts, without limitation."

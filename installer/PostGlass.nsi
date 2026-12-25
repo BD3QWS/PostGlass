@@ -11,7 +11,7 @@ ManifestSupportedOS all
 !include "nsDialogs.nsh"
 
 !ifndef VERSION
-  !define VERSION "0.9.33"
+  !define VERSION "0.9.45"
 !endif
 !ifdef TEMPLATE_PAYLOAD
   !include "${TEMPLATE_PAYLOAD}"
@@ -490,7 +490,6 @@ FunctionEnd
   Delete "$DESKTOP\PostGlass.lnk"
   Delete "$SMPROGRAMS\PostGlass\PostGlass.lnk"
   Delete "$SMPROGRAMS\PostGlass\卸载邮境.lnk"
-  Delete "$SMPROGRAMS\中国邮政全品类面单打印系统.lnk"
   RMDir "$SMPROGRAMS\PostGlass"
   !insertmacro RemoveAssociationAndStartup
 !macroend

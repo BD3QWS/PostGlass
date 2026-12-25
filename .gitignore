@@ -13,3 +13,8 @@ __pycache__/
 *.tmp
 *.log
 startup.json
+/atlas/*.cpform
+/atlas/compiled/
+/templates/batch*/
+/templates/verified-previews/
+/docs/postal_hd_remaster_truescale_1to1.pdf

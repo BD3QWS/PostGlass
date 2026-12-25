@@ -1,0 +1,726 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CPFORM v2 — 原件与填空双层",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "units": {
+      "const": "mm"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "back": {
+      "type": "object",
+      "properties": {
+        "preview_paper_rgb": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 16777215
+        },
+        "unfolded_mm": {
+          "$ref": "#/properties/paper"
+        },
+        "blank_layer": {
+          "$ref": "#/properties/blank_layer"
+        },
+        "fill_layer": {
+          "$ref": "#/properties/fill_layer"
+        }
+      },
+      "required": [
+        "blank_layer",
+        "fill_layer"
+      ],
+      "additionalProperties": false
+    },
+    "standard": {
+      "type": "object",
+      "properties": {
+        "pdf_pages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "print_colors": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview_paper_rgb": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 16777215
+        },
+        "physical_verified": {
+          "type": "boolean"
+        },
+        "print_policy": {
+          "enum": [
+            "all",
+            "overlay-only",
+            "reference"
+          ]
+        },
+        "reference_back": {
+          "type": "boolean"
+        },
+        "back_source": {
+          "type": "string"
+        },
+        "separate_leaves": {
+          "type": "boolean"
+        },
+        "studio_roll": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "print_colors",
+        "physical_verified",
+        "print_policy"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "pdf_pages"
+          ]
+        },
+        {
+          "required": [
+            "studio_roll"
+          ],
+          "properties": {
+            "studio_roll": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "catalog": {
+      "type": "object",
+      "properties": {
+        "merged_into": {
+          "type": "string"
+        },
+        "group": {
+          "enum": [
+            "domestic",
+            "international",
+            "special",
+            "historical"
+          ]
+        },
+        "variant_set": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "variant": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "variant_order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99
+        },
+        "number_prefixes": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "era": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "group"
+      ],
+      "additionalProperties": false
+    },
+    "paper": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 2000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 2000
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "recommended_paper_size_mm": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 2000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 2000
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "paper_material": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "printer_type_hint": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "feed_edge": {
+      "enum": [
+        "short",
+        "long"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "official-original",
+            "user-original"
+          ]
+        },
+        "operator": {
+          "const": "china-post"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 8192
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "status",
+        "note",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "blank_layer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "pdf"
+            },
+            "content": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 42666668,
+              "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+            },
+            "render_svg": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 42666668,
+              "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+            }
+          },
+          "required": [
+            "format",
+            "content",
+            "render_svg"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "format": {
+              "enum": [
+                "svg",
+                "svg+zlib",
+                "png",
+                "jpeg",
+                "bmp"
+              ]
+            },
+            "content": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 42666668,
+              "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+            }
+          },
+          "required": [
+            "format",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 8192
+      }
+    },
+    "fill_layer": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "field"
+              },
+              "postal_rule": {
+                "enum": [
+                  "s8",
+                  "s9",
+                  "s10",
+                  "cn04-s10",
+                  "letter",
+                  "print",
+                  "appointment",
+                  "parcel",
+                  "ems",
+                  "insured",
+                  "pb10",
+                  "plain"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "box": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  }
+                ],
+                "minItems": 4,
+                "maxItems": 4,
+                "items": false
+              },
+              "size": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 40
+              },
+              "font": {
+                "enum": [
+                  "SimSun",
+                  "SimHei",
+                  "KaiTi",
+                  "FangSong",
+                  "Arial",
+                  "Times New Roman",
+                  "OCR-B",
+                  "OCR A Extended",
+                  "Consolas",
+                  "Microsoft YaHei"
+                ]
+              },
+              "format": {
+                "enum": [
+                  "cn04-s10",
+                  "s10",
+                  "ibrs-licence"
+                ]
+              },
+              "cell_count": {
+                "type": "integer",
+                "enum": [
+                  6,
+                  8,
+                  18
+                ]
+              },
+              "digit_pitch": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 15
+              },
+              "bold": {
+                "type": "boolean"
+              },
+              "rotation": {
+                "enum": [
+                  90,
+                  270
+                ]
+              },
+              "multiline": {
+                "type": "boolean"
+              },
+              "valign": {
+                "enum": [
+                  "top",
+                  "center",
+                  "bottom"
+                ]
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              "stamp_param": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "field",
+              "box"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "check"
+              },
+              "postal_rule": {
+                "enum": [
+                  "s8",
+                  "s9",
+                  "s10",
+                  "cn04-s10",
+                  "letter",
+                  "print",
+                  "appointment",
+                  "parcel",
+                  "ems",
+                  "insured",
+                  "pb10",
+                  "plain"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "box": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  }
+                ],
+                "minItems": 4,
+                "maxItems": 4,
+                "items": false
+              }
+            },
+            "required": [
+              "type",
+              "field",
+              "box"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "qr",
+                  "datamatrix"
+                ]
+              },
+              "white_background": {
+                "type": "boolean"
+              },
+              "rectangular": {
+                "type": "boolean"
+              },
+              "postal_rule": {
+                "enum": [
+                  "s8",
+                  "s9",
+                  "s10",
+                  "cn04-s10",
+                  "letter",
+                  "print",
+                  "appointment",
+                  "parcel",
+                  "ems",
+                  "insured",
+                  "pb10",
+                  "plain"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "box": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  }
+                ],
+                "minItems": 4,
+                "maxItems": 4,
+                "items": false
+              }
+            },
+            "required": [
+              "type",
+              "field",
+              "box"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "barcode"
+              },
+              "postal_rule": {
+                "enum": [
+                  "s8",
+                  "s9",
+                  "s10",
+                  "cn04-s10",
+                  "letter",
+                  "print",
+                  "appointment",
+                  "parcel",
+                  "ems",
+                  "insured",
+                  "pb10",
+                  "plain"
+                ]
+              },
+              "field": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "box": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0.1
+                  }
+                ],
+                "minItems": 4,
+                "maxItems": 4,
+                "items": false
+              },
+              "symbology": {
+                "enum": [
+                  "code128",
+                  "code39",
+                  "itf14"
+                ]
+              },
+              "encoding": {
+                "enum": [
+                  "raw",
+                  "s10",
+                  "cn04-s10",
+                  "domestic13",
+                  "domestic-mod10"
+                ]
+              },
+              "minModule": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2
+              },
+              "rotation": {
+                "enum": [
+                  90,
+                  270
+                ]
+              },
+              "white_background": {
+                "type": "boolean"
+              },
+              "humanReadable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "field",
+              "box",
+              "symbology"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "counter": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "$ref": "#/properties/fields"
+        },
+        "fill_layer": {
+          "$ref": "#/properties/fill_layer"
+        }
+      },
+      "required": [
+        "fields",
+        "fill_layer"
+      ],
+      "additionalProperties": false
+    },
+    "machine_active": {
+      "type": "boolean"
+    },
+    "counter_shift": {
+      "type": "boolean"
+    },
+    "counter_star": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version",
+    "units",
+    "id",
+    "name",
+    "category",
+    "paper",
+    "recommended_paper_size_mm",
+    "paper_material",
+    "printer_type_hint",
+    "feed_edge",
+    "provenance",
+    "blank_layer",
+    "fields",
+    "fill_layer"
+  ],
+  "additionalProperties": false
+}

@@ -1,5 +1,6 @@
-if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--counter34")||!std::wcscmp(argv[1],L"--counter35")||!std::wcscmp(argv[1],L"--counter36")||!std::wcscmp(argv[1],L"--counter37")||!std::wcscmp(argv[1],L"--counter38")||!std::wcscmp(argv[1],L"--counter39")||!std::wcscmp(argv[1],L"--counter40")||!std::wcscmp(argv[1],L"--counter41")||!std::wcscmp(argv[1],L"--counter43")||!std::wcscmp(argv[1],L"--counter44"))){
-    const bool v44=!std::wcscmp(argv[1],L"--counter44");
+if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--counter34")||!std::wcscmp(argv[1],L"--counter35")||!std::wcscmp(argv[1],L"--counter36")||!std::wcscmp(argv[1],L"--counter37")||!std::wcscmp(argv[1],L"--counter38")||!std::wcscmp(argv[1],L"--counter39")||!std::wcscmp(argv[1],L"--counter40")||!std::wcscmp(argv[1],L"--counter41")||!std::wcscmp(argv[1],L"--counter43")||!std::wcscmp(argv[1],L"--counter44")||!std::wcscmp(argv[1],L"--counter45"))){
+    const bool v45=!std::wcscmp(argv[1],L"--counter45");
+    const bool v44=!std::wcscmp(argv[1],L"--counter44")||v45;
     const bool v43=!std::wcscmp(argv[1],L"--counter43")||v44;
     const bool v41=!std::wcscmp(argv[1],L"--counter41")||v43;
     const bool v40=!std::wcscmp(argv[1],L"--counter40")||v41;
@@ -9,8 +10,10 @@ if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--coun
     const bool v36=!std::wcscmp(argv[1],L"--counter36")||v37;
     const bool v35=!std::wcscmp(argv[1],L"--counter35")||v36;
     const bool v34=!std::wcscmp(argv[1],L"--counter34")||v35;
-    const std::wstring outDir=v44?L"out/qa044/":v43?L"out/qa043/":v41?L"out/qa041/":v40?L"out/qa040/":v39?L"out/qa039/":v38?L"out/qa038/":v37?L"out/qa037/":v36?L"out/qa036/":v35?L"out/qa035/":v34?L"out/qa034/":L"out/qa033/";
-    const std::vector<int> list=v43
+    const std::wstring outDir=v45?L"out/qa045/":v44?L"out/qa044/":v43?L"out/qa043/":v41?L"out/qa041/":v40?L"out/qa040/":v39?L"out/qa039/":v38?L"out/qa038/":v37?L"out/qa037/":v36?L"out/qa036/":v35?L"out/qa035/":v34?L"out/qa034/":L"out/qa033/";
+    const std::vector<int> list=v45
+        ? std::vector<int>{17,18,20,22,48,322,323,248,251,317,26,321,188,242,320}
+        : v43
         ? std::vector<int>{17,18,20,22,248,251,317,26,321,188,242,320}
         : v40
         ? std::vector<int>{248,317,251,26,321,242,188,320,18,20,22}
@@ -86,10 +89,11 @@ if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--coun
             continue;
         }
         const bool is2102=i==248||i==317||(v38&&i==251);
-        if(i!=319&&i!=17)form=counterForm(form,true,false,v41?is2102:v40?!(i==26||i==321):(v35&&is2102),true);
+        if(i!=319&&i!=17&&i!=48&&i!=322&&i!=323)form=counterForm(form,true,false,v41?is2102:v40?!(i==26||i==321):(v35&&is2102),true);
         Values v={{"recipient","测试甲"},{"recipient_phone","13800000000"},{"recipient_postcode","100000"},{"recipient_address","北京市海淀区学院路测试地址"},
           {"sender","测试寄件人"},{"sender_phone","13900000000"},{"sender_address","北京市朝阳区建国门外大街测试寄件地址"},
-          {"tracking_number",i==17?"7000388454303":is2102?"RD893919020CN":i==22||i==319?"8812345678901":i==20?"SA1234567811":i==320?"PH10000000001":"XA1234567811"},
+          {"tracking_number",v45&&i==17?"7000740212651":v45&&i==18?"XA77905204533":v45&&i==20?"SA01591203023":v45&&i==22?"8810120728152":v45&&i==48?"RC238336013CN":v45&&i==322?"XB19740001513":v45&&i==323?"SB69809281331":i==17?"7000388454303":is2102?"RD893919020CN":i==22||i==319?"8812345678901":i==20?"SA1234567811":i==320?"PH10000000001":"XA1234567811"},
+          {"batch_code",v45?(i==18?"XY12109 062 010628":i==20?"SY08013 144 010307":i==322?"XD11055  275  010603":i==323?"SD12053  024  010628":""):""},
           {"district","北京"},{"branch","学院路"},{"serial_no","1"},{"counter_date","2026.12.24.10"},{"destination",is2102?"哈萨克斯坦":"海淀区"},
           {"weight","20"},{"fee",i==320?"8.00":"3.80"},{"accepting_clerk","测试员"},{"payment","自贴票"},{"insured_fee","0.00"},
           {"bao_jia_jin_e_ren_min_bi_248_002","0.0元"},{"te_bie_ti_kuan_quan_248_003","0"},{"zi_fei_248_004","21.0元"},{"shou_ji_ren_yuan_qian_ming_248_005","测试员"},
@@ -157,9 +161,16 @@ if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--coun
             p.mode=mode;exportSheet(form,v,p,root+(mode==PrintMode::Full?L"-full.pdf":L"-overlay.pdf"),0,false,false,false);
         }
         if(v44&&i==18){
-            Values vx=v;vx["tracking_number"]="XC0000000437";
+            Values vx=v;
+            if(v45){vx["tracking_number"]="XD1234567811";vx["batch_code"]="";}
+            else vx["tracking_number"]="XC0000000437";
             p.mode=PrintMode::Full;
             exportSheet(form,vx,p,root+L"-xc.pdf",0,false,false,false);
+        }
+        if(v45&&i==20){
+            Values vsf=v;vsf["tracking_number"]="SF1234567823";vsf["batch_code"]="SY08013 144 010307";
+            p.mode=PrintMode::Full;
+            exportSheet(form,vsf,p,root+L"-sf.pdf",0,false,false,false);
         }
         if(i==248){
             p.mode=PrintMode::Full;

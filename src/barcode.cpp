@@ -217,7 +217,7 @@ std::string postalNumber(const std::string& rule, std::string s) {
             static const std::string codes=" AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CS CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW ";
             check(codes.find(" "+s.substr(11)+" ")!=std::string::npos,"EMS 国码无效");
         }
-        if(rule=="cn04-s10")check(s[0]=='R'&&s.substr(11)=="CN","CN04 需要 R 开头、CN 结尾的挂号号段");
+        if(rule=="cn04-s10")check(s[0]=='R'&&upper(static_cast<unsigned char>(s[1]))&&s.substr(11)=="CN","CN04 需要 RA–RZ 开头、CN 结尾的挂号号段");
         return s;
     }
     const auto p=s.substr(0,2);
@@ -229,8 +229,8 @@ std::string postalNumber(const std::string& rule, std::string s) {
         check(ok,"请填写图册规定号段的完整数字邮件号，含已签发校验位");return s;
     }
     check(s.size()==12||s.size()==13,"请输入两位业务前缀、8位流水、可选校验位和两位省码");
-    check((rule=="letter"&&(p=="XA"||p=="XB"||p=="XC"||p=="XP"||p=="XX"))||
-          (rule=="print"&&(p=="SA"||p=="SB"))||
+    check((rule=="letter"&&(p[0]=='X'&&upper(static_cast<unsigned char>(p[1]))))||
+          (rule=="print"&&(p[0]=='S'&&upper(static_cast<unsigned char>(p[1]))))||
           (rule=="parcel"&&(p=="PA"||p=="KA"||p=="KH")),"业务前缀与单式不符");
     auto province=s.substr(s.size()-2);
     const std::string regions=" 11 12 13 14 15 21 22 23 31 32 33 34 35 36 37 41 42 43 44 45 46 50 51 52 53 54 61 62 63 64 65 ";
