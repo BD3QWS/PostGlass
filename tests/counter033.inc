@@ -1,5 +1,6 @@
-if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--counter34")||!std::wcscmp(argv[1],L"--counter35")||!std::wcscmp(argv[1],L"--counter36")||!std::wcscmp(argv[1],L"--counter37")||!std::wcscmp(argv[1],L"--counter38")||!std::wcscmp(argv[1],L"--counter39")||!std::wcscmp(argv[1],L"--counter40")||!std::wcscmp(argv[1],L"--counter41")||!std::wcscmp(argv[1],L"--counter43"))){
-    const bool v43=!std::wcscmp(argv[1],L"--counter43");
+if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--counter34")||!std::wcscmp(argv[1],L"--counter35")||!std::wcscmp(argv[1],L"--counter36")||!std::wcscmp(argv[1],L"--counter37")||!std::wcscmp(argv[1],L"--counter38")||!std::wcscmp(argv[1],L"--counter39")||!std::wcscmp(argv[1],L"--counter40")||!std::wcscmp(argv[1],L"--counter41")||!std::wcscmp(argv[1],L"--counter43")||!std::wcscmp(argv[1],L"--counter44"))){
+    const bool v44=!std::wcscmp(argv[1],L"--counter44");
+    const bool v43=!std::wcscmp(argv[1],L"--counter43")||v44;
     const bool v41=!std::wcscmp(argv[1],L"--counter41")||v43;
     const bool v40=!std::wcscmp(argv[1],L"--counter40")||v41;
     const bool v39=!std::wcscmp(argv[1],L"--counter39")||v40;
@@ -8,7 +9,7 @@ if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--coun
     const bool v36=!std::wcscmp(argv[1],L"--counter36")||v37;
     const bool v35=!std::wcscmp(argv[1],L"--counter35")||v36;
     const bool v34=!std::wcscmp(argv[1],L"--counter34")||v35;
-    const std::wstring outDir=v43?L"out/qa043/":v41?L"out/qa041/":v40?L"out/qa040/":v39?L"out/qa039/":v38?L"out/qa038/":v37?L"out/qa037/":v36?L"out/qa036/":v35?L"out/qa035/":v34?L"out/qa034/":L"out/qa033/";
+    const std::wstring outDir=v44?L"out/qa044/":v43?L"out/qa043/":v41?L"out/qa041/":v40?L"out/qa040/":v39?L"out/qa039/":v38?L"out/qa038/":v37?L"out/qa037/":v36?L"out/qa036/":v35?L"out/qa035/":v34?L"out/qa034/":L"out/qa033/";
     const std::vector<int> list=v43
         ? std::vector<int>{17,18,20,22,248,251,317,26,321,188,242,320}
         : v40
@@ -29,12 +30,13 @@ if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--coun
         if(i==17)bv0["tracking_number"]="7000388454303";
         exportSheet(form,bv0,p,root+L"-blank.pdf",0,false,false,false);
         if(v38&&(i==218||i==220||i==221||i==222||i==223||i==224||i==209||i==210||i==111||i==274))continue;
-        if(i==248||i==317||(v39&&(i==251||i==26||i==321))){
+        if(i==248||i==317||(v39&&(i==251||i==26||i==321))||(v44&&(i==18||i==20||i==22))){
             p.back=true;
             Values bv{};
             if(i==26)bv["service_qr"]="https://weixin.qq.com/r/ChinaPost11183";
             if(i==321)bv["service_qr"]="https://weixin.qq.com/r/ChinaPost11185";
-            p.mode=(i==26||i==321)?PrintMode::Full:PrintMode::Blank;
+            if(v44&&(i==18||i==20||i==22))bv["qr_data"]="http://yjcx.chinapost.com.cn/";
+            p.mode=(i==26||i==321||(v44&&(i==18||i==20||i==22)))?PrintMode::Full:PrintMode::Blank;
             exportSheet(form,bv,p,root+L"-back.pdf",0,false,false,false);
             p.back=false;
         }
@@ -153,6 +155,11 @@ if(argc==2&&(!std::wcscmp(argv[1],L"--counter33")||!std::wcscmp(argv[1],L"--coun
         }
         for(auto mode:{PrintMode::Full,PrintMode::Overlay}){
             p.mode=mode;exportSheet(form,v,p,root+(mode==PrintMode::Full?L"-full.pdf":L"-overlay.pdf"),0,false,false,false);
+        }
+        if(v44&&i==18){
+            Values vx=v;vx["tracking_number"]="XC0000000437";
+            p.mode=PrintMode::Full;
+            exportSheet(form,vx,p,root+L"-xc.pdf",0,false,false,false);
         }
         if(i==248){
             p.mode=PrintMode::Full;

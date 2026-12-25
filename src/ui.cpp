@@ -1961,7 +1961,7 @@ bool Workspace::formCommand(HWND owner, Action action, DWORD now, Storage& stora
             sprintf_s(date,"%04d.%02d.%02d.%02d",t.wYear,t.wMonth,t.wDay,t.wHour);
             const char* svc="外埠普通包裹";
             for(auto pair:postal::Values{{"district","北京"},{"branch","学院路"},{"serial_no","1"},{"counter_date",date},
-                {"query","https://www.ems.com.cn/"},{"transport","航空"},{"payment","自贴票"},{"insured_fee","0.00"},{"insured_value",""},{"volume","0"},
+                {"query","https://www.ems.com.cn/"},{"qr_data","http://yjcx.chinapost.com.cn/"},{"transport","航空"},{"payment","自贴票"},{"insured_fee","0.00"},{"insured_value",""},{"volume","0"},
                 {"bao_jia_jin_e_ren_min_bi_248_002","0.0元"},{"te_bie_ti_kuan_quan_248_003","0"},
                 {"bao_jia_jin_e_ren_min_bi_251_002","0.0元"},{"te_bie_ti_kuan_quan_251_003","0"},{"counter_service",svc},
                 {"receipt_code","PH10000000001"},{"accepting_clerk","测试员"},
