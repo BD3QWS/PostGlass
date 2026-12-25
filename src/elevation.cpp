@@ -65,7 +65,7 @@ bool isAdministrator() {
 }
 
 bool setupInProgress() {
-    HANDLE mutex = OpenMutexW(SYNCHRONIZE, FALSE, L"Global\\PostalLabelStudio.Setup.v1");
+    HANDLE mutex = OpenMutexW(SYNCHRONIZE, FALSE, L"Global\\PostGlass.Setup.v1");
     if (!mutex) return GetLastError() == ERROR_ACCESS_DENIED;
     CloseHandle(mutex);
     return true;
@@ -85,8 +85,8 @@ DWORD checkUpgradeProcesses(bool requestClose) {
     bool busy = false;
     while (more) {
         if (entry.th32ProcessID != GetCurrentProcessId() &&
-            (_wcsicmp(entry.szExeFile, L"PostalLabelStudio.exe") == 0 ||
-             _wcsicmp(entry.szExeFile, L"PostalLabelStudioWorker.exe") == 0)) {
+            (_wcsicmp(entry.szExeFile, L"PostGlass.exe") == 0 ||
+             _wcsicmp(entry.szExeFile, L"PostalLabelStudio.exe") == 0)) {
             const auto candidate = processPath(entry.th32ProcessID);
             const auto parent = candidate.substr(0, candidate.find_last_of(L'\\'));
             if (candidate.empty() || _wcsicmp(parent.c_str(), directory.c_str()) == 0) {

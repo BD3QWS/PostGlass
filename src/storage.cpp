@@ -9,8 +9,10 @@
 namespace {
 
 constexpr wchar_t marker[] = L".postal-storage";
-constexpr wchar_t dataId[] = L"PostalLabelStudio.data.v1";
-constexpr wchar_t cacheId[] = L"PostalLabelStudio.cache.v1";
+constexpr wchar_t dataId[] = L"PostGlass.data.v1";
+constexpr wchar_t cacheId[] = L"PostGlass.cache.v1";
+constexpr wchar_t legacyDataId[] = L"PostalLabelStudio.data.v1";
+constexpr wchar_t legacyCacheId[] = L"PostalLabelStudio.cache.v1";
 
 std::wstring join(const std::wstring& base, const wchar_t* name) {
     return base + (base.back() == L'\\' ? L"" : L"\\") + name;
@@ -164,9 +166,10 @@ void compareFiles(const std::wstring& source, const std::wstring& target) {
     }
 }
 
-void verifyOwner(const std::wstring& path, const wchar_t* id) {
+void verifyOwner(const std::wstring& path, const wchar_t* id, const wchar_t* legacyId = nullptr) {
     checkAncestors(path);
-    if (readText(join(path, marker)) != id) fail(ERROR_INVALID_DATA);
+    const auto found = readText(join(path, marker));
+    if (found != id && (!legacyId || found != legacyId)) fail(ERROR_INVALID_DATA);
 }
 
 void createOwned(const std::wstring& path, const wchar_t* id, bool acceptEmpty = false) {
@@ -180,11 +183,13 @@ void createOwned(const std::wstring& path, const wchar_t* id, bool acceptEmpty =
         listTree(path, {}, contents);
         if (contents.empty()) writeText(join(path, marker), id);
     }
-    verifyOwner(path, id);
+    const auto legacyId = wcscmp(id, dataId) == 0 ? legacyDataId : wcscmp(id, cacheId) == 0 ? legacyCacheId : nullptr;
+    verifyOwner(path, id, legacyId);
 }
 
 void cleanOwned(const std::wstring& path, const wchar_t* id, bool removeRoot) {
-    verifyOwner(path, id);
+    const auto legacyId = wcscmp(id, dataId) == 0 ? legacyDataId : wcscmp(id, cacheId) == 0 ? legacyCacheId : nullptr;
+    verifyOwner(path, id, legacyId);
     Entries entries;
     listTree(path, {}, entries);
     for (auto item = entries.rbegin(); item != entries.rend(); ++item) {
@@ -288,8 +293,8 @@ void Storage::removeCurrentProfile() {
             Entries check;
             if (directory(root)) listTree(root, {}, check);
         }
-        if (directory(paths.data())) verifyOwner(paths.data(), dataId);
-        if (directory(paths.cache())) verifyOwner(paths.cache(), cacheId);
+        if (directory(paths.data())) verifyOwner(paths.data(), dataId, legacyDataId);
+        if (directory(paths.cache())) verifyOwner(paths.cache(), cacheId, legacyCacheId);
         if (directory(paths.data())) cleanOwned(paths.data(), dataId, true);
         if (directory(paths.cache())) cleanOwned(paths.cache(), cacheId, true);
         if (!DeleteFileW(join(bootstrap, L"paths.v1").c_str())) fail();
@@ -306,12 +311,12 @@ void Storage::savePaths(const std::wstring& data, const std::wstring& cache) con
 }
 
 void Storage::moveData(const std::wstring& parent) {
-    const auto destination = join(normalize(parent), L"PostalLabelStudio.data");
+    const auto destination = join(normalize(parent), L"PostGlass.data");
     if (_wcsicmp(destination.c_str(), data_.c_str()) == 0) return;
     if (below(destination, data_) || below(data_, destination) || below(destination, cache_) || below(cache_, destination)) {
         fail(ERROR_INVALID_PARAMETER);
     }
-    verifyOwner(data_, dataId);
+    verifyOwner(data_, dataId, legacyDataId);
     checkAncestors(parentOf(destination));
     Entries source;
     listTree(data_, {}, source);
@@ -336,7 +341,7 @@ void Storage::moveData(const std::wstring& parent) {
         if (after != source) fail(ERROR_CRC);
         if (!MoveFileExW(stage.c_str(), destination.c_str(), MOVEFILE_WRITE_THROUGH)) fail();
     }
-    verifyOwner(destination, dataId);
+    verifyOwner(destination, dataId, legacyDataId);
     Entries copied;
     listTree(destination, {}, copied);
     if (source != copied) fail(ERROR_CRC);
@@ -348,7 +353,7 @@ void Storage::moveData(const std::wstring& parent) {
 }
 
 bool Storage::changeCache(const std::wstring& parent, bool clearPrevious) {
-    const auto destination = join(normalize(parent), L"PostalLabelStudio.cache");
+    const auto destination = join(normalize(parent), L"PostGlass.cache");
     if (below(destination, data_) || below(data_, destination)) fail(ERROR_INVALID_PARAMETER);
     if (_wcsicmp(destination.c_str(), cache_.c_str()) == 0) return true;
     if (below(destination, cache_) || below(cache_, destination)) fail(ERROR_INVALID_PARAMETER);
@@ -366,7 +371,7 @@ bool Storage::changeCache(const std::wstring& parent, bool clearPrevious) {
 void Storage::clearCache() { cleanOwnedCache(cache_); }
 
 std::wstring Storage::availableCache() const {
-    try { verifyOwner(cache_, cacheId); }
+    try { verifyOwner(cache_, cacheId, legacyCacheId); }
     catch (DWORD) { return {}; }
     return cache_;
 }

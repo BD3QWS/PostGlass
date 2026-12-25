@@ -20,7 +20,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Configure failed for $Preset. Check the required Visual Studio toolset." }
         & $CMake --build --preset $Preset | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "Build failed for $Preset." }
-        return (Resolve-Path -LiteralPath "out/build/$Preset/Release/PostalLabelStudio.exe").Path
+        return (Resolve-Path -LiteralPath "out/build/$Preset/Release/PostGlass.exe").Path
     }
 
     # Build the XP payload first so a missing XP toolset cannot be mistaken for a universal package.

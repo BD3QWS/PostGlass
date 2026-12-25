@@ -319,13 +319,26 @@ int wmain(int argc, wchar_t** argv) {
                 }
                 const auto id = form.document.value("id", "");
                 PageRender p{};
-                p.mode = (id == "hd-017") ? PrintMode::Full : PrintMode::Blank;
+                const bool sampleFill = (id == "hd-017" || id == "hd-318" || id == "hd-319");
+                p.mode = sampleFill ? PrintMode::Full : PrintMode::Blank;
                 p.placement.paperInk = true;
                 Values v{};
                 if (id == "hd-017") {
                     for (const auto& n : form.side(false).at("fill_layer")) {
                         if (n.value("type", "") == "barcode") v[n.at("field").get<std::string>()] = "7012345678901";
                     }
+                } else if (id == "hd-318") {
+                    v = {
+                        {"tracking_number", "XA77905204533"},
+                        {"destination", "海淀区"},
+                        {"recipient", "测试甲"},
+                        {"weight", "20克"},
+                        {"fee", "3.80元"},
+                        {"accepting_clerk", "测试员"},
+                        {"query", "http://yjcx.chinapost.com.cn/"},
+                    };
+                } else if (id == "hd-319") {
+                    v = {{"tracking_number", "8810120728152"}};
                 }
                 exportSheet(form, v, p, outDir + L"\\" + stem + L"-front.pdf", 0, false, false, false);
                 if (form.hasBack()) {

@@ -14,10 +14,12 @@ import zipfile
 import pymupdf
 
 REPO = Path(r"d:\Users\Administrator\Documents\ChatGPT\中国邮政全品类单据打印")
-REL = REPO / "out" / "release-0.9.45"
+VER = (REPO / "VERSION").read_text("utf8").strip()
+QA_TAG = f"qa{VER.split('.')[-1].zfill(3)}"
+REL = REPO / "out" / f"release-{VER}"
 VEC = REL / "_barcode_vec"
 PNG_DIR = REL / "_barcode_png"
-QA = REPO / "out" / "qa045"
+QA = REPO / "out" / QA_TAG
 CHECKER = REPO / "out" / "v30-x64" / "PostalFormChecks.exe"
 
 MSYH_REGULAR = r"C:\Windows\Fonts\msyh.ttc"
@@ -143,7 +145,7 @@ HTML_PAGE2 = """
 <h2>四、常用码制与实体打印建议</h2>
 <ul>
   <li><b>静区与缩放：</b>条码打印必须锁定 <b>100% 原尺寸输出</b>，切勿开启驱动“适合页面”。左右静区需保留至少 1.5–3.0 mm 纯白底；彩底单式（如 CN 06 / CP 74 粉红底）合成打印时程序自动在条码区保留纯白底。</li>
-  <li><b>竖排条码撕裂线：</b><code>邮 1101 甲/乙/丙</code> 模切虚线位于竖排条码左缘起约 <b>26%</b> 处，收据联留窄边单号与竖排 <code>邮件/编号</code>，右侧粘贴联保留完整可扫条码与色条。</li>
+  <li><b>竖排条码撕裂线：</b><code>邮 1101 甲/乙/丙</code> 模切虚线位于 <b>x = 75.80 mm</b>，清晰分隔左侧收据联（含窄边单号与竖排 <code>邮件/编号</code>）与右侧条码粘贴联（完整可扫条码与色条）。</li>
   <li><b>推荐介质：</b>平信/挂信/挂刷/CN 04 条码签使用 <b>75–80 g/m² 铜版不干胶或三防热敏不干胶</b>；<code>邮 1101</code> 背面可留空或打印查询二维码（默认 <code>http://yjcx.chinapost.com.cn/</code>）。</li>
   <li><b>批量拼版：</b>软件「纸张与拼版设置」支持 A4/A3/自定义大纸按行列、间距、裁切线自动拼版；连号模式自动计算每一位校验码。</li>
 </ul>
@@ -224,13 +226,28 @@ def main() -> None:
     if res.returncode != 0:
         sys.exit(res.returncode)
 
-    # Build spec table rows for Page 3
+    # Build clean spec table rows for Page 3 (explicit names, zero repeated prefixes or truncation)
+    EXPLICIT_NAMES = {
+        "hd-086": "UPU CN 34 国际函件总包袋牌（水陆 Surface）",
+        "hd-087": "UPU CN 35 国际函件总包袋牌（航空 Airmail）",
+        "hd-088": "UPU CN 36 国际函件总包袋牌（空运水陆路 SAL）",
+        "hd-094": "UPU CP 83 国际包裹总包袋牌（水陆 Surface · 赭黄）",
+        "hd-095": "UPU CP 84 国际包裹总包袋牌（航空 Airmail · 赭黄）",
+        "hd-096": "UPU CP 85 国际包裹总包袋牌（空运水陆路 SAL · 赭黄）",
+        "hd-106": "UPU Art. 18-102 / CN 05bis 2025 英文版 TRACKED 盾标",
+        "hd-120": "UPU CN 22 报关签条（2025 修订版）",
+        "hd-272": "邮 2221-CP 85 国际空运水陆路包裹袋牌（S9 条码）",
+    }
     rows = []
     for _, d in bc_forms:
         fid = d["id"]
-        name = d["name"].split("·")[0].strip()
-        if len(name) > 52:
-            name = name[:50] + "…"
+        if fid in EXPLICIT_NAMES:
+            name = EXPLICIT_NAMES[fid]
+        else:
+            name = d["name"].split("·")[0].strip()
+            # Remove duplicated leading codes like "UPU CN 22 报关单 CN 22 ..." -> keep concise unique form
+            name = re.sub(r"^(UPU\s+[A-Z]+\s+\d+)\s+[^\s]+\s+\1", r"\1", name)
+            name = re.sub(r"\s{2,}", " ", name).strip()
         w, h = float(d["paper"]["width"]), float(d["paper"]["height"])
         mat = d.get("paper_material", "按原件规格")
         rules = sorted({n.get("postal_rule", n.get("symbology", "")) for n in d.get("fill_layer", []) if n.get("type") in ("barcode", "datamatrix")})
@@ -238,11 +255,11 @@ def main() -> None:
 
     merged = pymupdf.open()
     toc = [[1, "一、编码规则与规格总表", 1]]
-    render_html_page(merged, HTML_PAGE1)
+    render_html_page(merged, HTML_PAGE1.replace("0.9.45", VER))
     toc.append([2, "国内规则、色条批号与 31 省码", 1])
-    render_html_page(merged, HTML_PAGE2)
+    render_html_page(merged, HTML_PAGE2.replace("0.9.45", VER))
     toc.append([2, "UPU S10/S8/S9 与校验位算法", 2])
-    render_html_page(merged, build_page3_html(rows))
+    render_html_page(merged, build_page3_html(rows).replace("0.9.45", VER))
     toc.append([2, f"条码单式物理规格总表（{len(rows)} 款）", 3])
 
     png_count = 0
@@ -300,12 +317,12 @@ def main() -> None:
 
     merged.set_toc(toc)
     merged.subset_fonts()
-    out_pdf = REL / "PostGlass-0.9.45-中国邮政及UPU条码图鉴.pdf"
+    out_pdf = REL / f"PostGlass-{VER}-Barcode-Atlas-60p.pdf"
     merged.save(out_pdf, garbage=4, deflate=True)
     pages = merged.page_count
     merged.close()
 
-    out_zip = REL / "PostGlass-0.9.45-条码图鉴PNG.zip"
+    out_zip = REL / f"PostGlass-{VER}-Barcode-Atlas-PNG.zip"
     if out_zip.exists():
         out_zip.unlink()
     with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:

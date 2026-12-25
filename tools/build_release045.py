@@ -18,8 +18,11 @@ import zxingcpp
 from PIL import Image, ImageDraw
 
 REPO = Path(r"d:\Users\Administrator\Documents\ChatGPT\中国邮政全品类单据打印")
-REL = REPO / "out" / "release-0.9.45"
-QA_SRC = REPO / "out" / "qa045"
+VER = (REPO / "VERSION").read_text("utf8").strip()
+QA_TAG = f"qa{VER.split('.')[-1].zfill(3)}"
+REL = REPO / "out" / f"release-{VER}"
+QA_SRC = REPO / "out" / QA_TAG
+UI_QA_SRC = REPO / "out" / f"{QA_TAG}_ui"
 QA_STAGE = REL / "_qa_stage"
 DOCS_IMG = REPO / "docs" / "images"
 CHECKER = REPO / "out" / "v30-x64" / "PostalFormChecks.exe"
@@ -125,8 +128,9 @@ def main() -> None:
         "322-full.pdf": ["XB19740001513"],
         "323-full.pdf": ["SB69809281331"],
     }
-    report = ["PostGlass 0.9.45 — 400 DPI zxingcpp Barcode/QR Verification Report", ""]
+    report = [f"PostGlass {VER} — 400 DPI zxingcpp Barcode/QR Verification Report", ""]
     all_ok = True
+    checked_count = 0
     for pdf in sorted(QA_SRC.glob("*.pdf")):
         doc = pymupdf.open(pdf)
         png = pdf.with_suffix(".png")
@@ -134,16 +138,42 @@ def main() -> None:
         doc.close()
         shutil.copy2(png, QA_STAGE / png.name)
         if pdf.name in expected:
+            checked_count += 1
             got = [r.text for r in zxingcpp.read_barcodes(Image.open(png))]
             ok = all(e in got for e in expected[pdf.name])
-            line = f"{'PASS' if ok else 'FAIL'}  {pdf.name:16s}  expected={expected[pdf.name]}  got={got}"
+            line = f"{'PASS' if ok else 'FAIL'}  {pdf.name:20s}  expected={expected[pdf.name]}  got={got}"
             report.append(line)
             print(line)
             if not ok:
                 all_ok = False
+    # Also verify thermal atlas pages P59 (hd-318) & P60 (hd-319) directly from built atlas PDF
+    atlas_pdf = REL / f"PostGlass-{VER}-Barcode-Atlas-60p.pdf"
+    if not atlas_pdf.exists():
+        raise SystemExit(f"Missing atlas PDF: {atlas_pdf}")
+    adoc = pymupdf.open(atlas_pdf)
+    atlas_checks = [
+        (59, "atlas-p59-hd318.png", ["XA77905204533", "http://yjcx.chinapost.com.cn/"]),
+        (60, "atlas-p60-hd319.png", ["8810120728152"]),
+    ]
+    for pno, png_name, exp_list in atlas_checks:
+        if pno > adoc.page_count:
+            raise SystemExit(f"Atlas has only {adoc.page_count} pages, expected page {pno}")
+        out_png = QA_STAGE / png_name
+        adoc[pno - 1].get_pixmap(dpi=400).save(out_png)
+        checked_count += 1
+        got = [r.text for r in zxingcpp.read_barcodes(Image.open(out_png))]
+        ok = all(e in got for e in exp_list)
+        line = f"{'PASS' if ok else 'FAIL'}  {png_name:20s}  expected={exp_list}  got={got}"
+        report.append(line)
+        print(line)
+        if not ok:
+            all_ok = False
+    adoc.close()
+    report.append("")
+    report.append(f"Summary: {checked_count}/{checked_count} checks passed." if all_ok else "Summary: FAILED")
     if not all_ok:
         raise SystemExit("Barcode scan verification FAILED!")
-    (QA_STAGE / "zxingcpp_scan_report.txt").write_text("\n".join(report) + "\n", "utf8")
+    (QA_STAGE / "zxingcpp_scan_report.txt").write_text("\n".join(report) + "\n", encoding="utf8", newline="\n")
 
     # Standard postmark proof
     pm_proof = QA_STAGE / "postmark-standard-proof.png"
@@ -154,7 +184,7 @@ def main() -> None:
     csv_path = QA_STAGE / f"单式全量清单_{len(forms)}套.csv"
     md_path = QA_STAGE / f"单式全量清单_{len(forms)}套.md"
     md_lines = [
-        f"# PostGlass 0.9.45 全品类单式清单（共 {len(forms)} 套）",
+        f"# PostGlass {VER} 全品类单式清单（共 {len(forms)} 套）",
         "",
         "| 序号 | 编号 | 分类 | 全称 | 尺寸 (mm) | 方向 | 正反面 | 纸质材料 | 机打 |",
         "|---|---|---|---|---|---|---|---|---|",
@@ -178,11 +208,33 @@ def main() -> None:
     if st.exists():
         shutil.copy2(st, QA_STAGE / "startup.json")
 
+    # Bundle automated UI screenshots (100/150/200% DPI x light/dark)
+    if UI_QA_SRC.exists():
+        ui_dst = QA_STAGE / "ui_screenshots"
+        ui_dst.mkdir(parents=True, exist_ok=True)
+        ui_count = 0
+        for png in sorted(UI_QA_SRC.glob("*.png")):
+            shutil.copy2(png, ui_dst / png.name)
+            ui_count += 1
+        print(f"Bundled {ui_count} automated UI screenshots into QA package.")
+
     # Build showcase PNGs for README
     make_showcase_images()
 
+    # Build quantized Templates zip (all 380 .cpform files)
+    tpl_zip = REL / f"PostGlass-Templates-{VER}.zip"
+    if tpl_zip.exists():
+        tpl_zip.unlink()
+    tpl_count = 0
+    with zipfile.ZipFile(tpl_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for base in (REPO / "templates", REPO / "atlas"):
+            for cp in sorted(base.rglob("*.cpform")):
+                zf.write(cp, cp.relative_to(REPO))
+                tpl_count += 1
+    print(f"Saved templates zip: {tpl_zip.name} ({tpl_count} .cpform, {tpl_zip.stat().st_size/1024/1024:.2f} MB)")
+
     # Zip QA acceptance package
-    qa_zip = REL / "PostGlass-0.9.45-QA.zip"
+    qa_zip = REL / f"PostGlass-{VER}-QA.zip"
     if qa_zip.exists():
         qa_zip.unlink()
     with zipfile.ZipFile(qa_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
@@ -192,21 +244,31 @@ def main() -> None:
     shutil.rmtree(QA_STAGE, ignore_errors=True)
     print(f"Saved QA package: {qa_zip.name} ({qa_zip.stat().st_size/1024/1024:.2f} MB)")
 
-    # Write SHA256SUMS.txt covering all release artifacts present in REL
+    # Write LF-only SHA256SUMS.txt covering all release artifacts present in REL and assert no duplicates
     targets = [
-        "PostGlass-0.9.45-ModernPreview-Setup.exe",
-        "PostGlass-0.9.45-QA.zip",
-        "PostGlass-0.9.45-中国邮政及UPU条码图鉴.pdf",
-        "PostGlass-0.9.45-条码图鉴PNG.zip",
+        f"PostGlass-{VER}-ModernPreview-Setup.exe",
+        f"PostGlass-{VER}-QA.zip",
+        f"PostGlass-{VER}-Barcode-Atlas-60p.pdf",
+        f"PostGlass-{VER}-Barcode-Atlas-PNG.zip",
+        f"PostGlass-Templates-{VER}.zip",
     ]
     lines = []
+    seen_hashes: dict[str, str] = {}
     for name in targets:
         p = REL / name
-        if p.exists():
-            lines.append(f"{sha256_file(p)}  {name}")
+        if not p.exists():
+            print(f"WARNING: release artifact missing: {name}")
+            continue
+        digest = sha256_file(p)
+        if digest in seen_hashes:
+            raise SystemExit(f"DUPLICATE SHA256 detected between {seen_hashes[digest]} and {name}!")
+        seen_hashes[digest] = name
+        lines.append(f"{digest}  {name}")
     sums = REL / "SHA256SUMS.txt"
-    sums.write_text("\n".join(lines) + "\n", "utf8")
-    print("Wrote SHA256SUMS.txt:\n" + "\n".join(lines))
+    payload = ("\n".join(lines) + "\n").encode("utf-8")
+    assert b"\r" not in payload
+    sums.write_bytes(payload)
+    print("Wrote LF-only SHA256SUMS.txt:\n" + "\n".join(lines))
 
 
 if __name__ == "__main__":

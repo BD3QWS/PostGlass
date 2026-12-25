@@ -11,15 +11,16 @@ ManifestSupportedOS all
 !include "nsDialogs.nsh"
 
 !ifndef VERSION
-  !define VERSION "0.9.45"
+  !define VERSION "0.9.47"
 !endif
 !ifdef TEMPLATE_PAYLOAD
   !include "${TEMPLATE_PAYLOAD}"
 !endif
 !define PRODUCT "邮境 (PostGlass)"
 !define PUBLISHER "PostGlass 项目"
-!define APP "PostalLabelStudio.exe"
-!define PENDING "PostalLabelStudio.pending.exe"
+!define APP "PostGlass.exe"
+!define LEGACY_APP "PostalLabelStudio.exe"
+!define PENDING "PostGlass.pending.exe"
 !define INSTALL_KEY "Software\PostGlass"
 !define LEGACY_KEY "Software\PostalLabelStudio\Installation"
 !define ARP_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\PostGlass"
@@ -27,7 +28,7 @@ ManifestSupportedOS all
 !define CLASSES "Software\Classes"
 !define PROGID "PostGlass.CPForm"
 !define RUN_KEY "Software\Microsoft\Windows\CurrentVersion\Run"
-!define LOCK_NAME "Global\PostalLabelStudio.Setup.v1"
+!define LOCK_NAME "Global\PostGlass.Setup.v1"
 !define DATA_DEFAULT "%APPDATA%\PostGlass\Data"
 !define CACHE_DEFAULT "%LOCALAPPDATA%\PostGlass\Cache"
 
@@ -599,6 +600,7 @@ Section "PostGlass"
     Delete "$INSTDIR\${APP}"
     Goto operation_failed
   ${EndIf}
+  Delete "$INSTDIR\${LEGACY_APP}"
   File "/oname=ThirdPartyNotices.txt" "..\third_party\NOTICE.txt"
   File "/oname=PostGlass.ico" "assets\postglass.ico"
   File "/oname=安装说明.txt" "installation-notice.txt"

@@ -20,7 +20,10 @@ enum class Action {
     ChoosePrinter, SheetLayout, MatchPaper, ModeBlank, ModeOverlay, ModeFull, TestPage, TuneGlobal, TuneDevice,
     SwitchSide, PrintSides, PaperInk, PlacePostmark, PaperVariant,
     Editor, ScanImport, ScanSave, ScanUndo, ToolField, ToolBarcode, ToolQr, ToolCheck, ToolMove, DeleteBox,
-    DetailsOpen, AddField, ReviewFill, CounterMode, CatalogRow = 1000, FieldBox = 10000
+    DetailsOpen, AddField, ReviewFill, CounterMode,
+    CapAll, CapFillable, CapCounter, CapBarcode, CapReference,
+    FirstGuide, GuideClose, GuideTestPage,
+    CatalogRow = 1000, FieldBox = 10000
 };
 
 struct Control {
@@ -32,6 +35,12 @@ class Workspace {
 public:
     static void proofPhoto(HWND);
     static void proofTools(HWND,int);
+    enum class CapFilter { All, Fillable, Counter, Barcode, Reference };
+    enum class Overlay { None, Review, Guide };
+    bool guideSeen() const { return preferences_.guideSeen; }
+    void showGuide() { overlay_ = Overlay::Guide; layout(width_, height_); }
+    void setQaState(bool dark, Action page, const wchar_t* query = L"",
+                    CapFilter cap = CapFilter::All, Overlay ov = Overlay::None);
     void proofState(bool dark){
         preferences_.motion=false;preferences_.followSystem=false;preferences_.dark=dark;
         for(size_t i=0;i<forms_.size();++i)if(forms_[i].document.at("id")=="hd-068"){
@@ -95,12 +104,12 @@ private:
     std::optional<postal::Form> replay_, measuredNotice_;
     const postal::Form& currentForm() const { return measuredNotice_ ? *measuredNotice_ : replay_ ? *replay_ : forms_[templateIndex_].ready(); }
     void activateForm(size_t index, DWORD now);
-    enum class Overlay { None, Review };
     Preferences preferences_;
     float width_ = 0, height_ = 0;
     RectF nav_, main_, inspector_, canvas_, overlayBounds_;
     std::vector<Control> controls_;
     Overlay overlay_ = Overlay::None;
+    CapFilter capFilter_ = CapFilter::All;
     size_t firstActiveControl_ = 0;
     Action page_ = Action::Library;
     float selectionFrom_ = 1;

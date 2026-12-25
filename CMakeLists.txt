@@ -3,6 +3,12 @@ file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" POSTGLASS_VERSION LIMIT_COUNT
 string(STRIP "${POSTGLASS_VERSION}" POSTGLASS_VERSION)
 project(PostalLabelStudio VERSION ${POSTGLASS_VERSION} LANGUAGES CXX RC)
 
+# Single source of truth: generate manifest and version resource from root VERSION.
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/resources/app.manifest.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/generated/app.manifest" @ONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/resources/version.rc.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/generated/version.rc" @ONLY)
+
 if(NOT WIN32)
     message(FATAL_ERROR "PostalLabelStudio targets Windows only.")
 endif()
@@ -50,11 +56,12 @@ add_executable(PostalLabelStudio WIN32
     third_party/qrcodegen/qrcodegen.cpp
     resources/app.rc
 )
-target_include_directories(PostalLabelStudio PRIVATE resources third_party/json third_party/qrcodegen
+target_include_directories(PostalLabelStudio PRIVATE resources "${CMAKE_CURRENT_BINARY_DIR}/generated" third_party/json third_party/qrcodegen
     third_party/nanosvg third_party/tinyxml2 "${PROJECT_BINARY_DIR}")
 set_source_files_properties(resources/app.rc PROPERTIES
-    OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/resources/app.manifest;${CMAKE_CURRENT_SOURCE_DIR}/installer/assets/postglass.ico")
+    OBJECT_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/generated/app.manifest;${CMAKE_CURRENT_BINARY_DIR}/generated/version.rc;${CMAKE_CURRENT_SOURCE_DIR}/installer/assets/postglass.ico")
 set_target_properties(PostalLabelStudio PROPERTIES
+    OUTPUT_NAME "PostGlass"
     CXX_STANDARD 17
     CXX_STANDARD_REQUIRED YES
     CXX_EXTENSIONS NO

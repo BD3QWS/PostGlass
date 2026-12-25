@@ -1071,6 +1071,87 @@ const Catalog031& entry031(const postal::Form& f){
  return fallback;
 }
 }
+static bool formHasCounter(const postal::Form& f) {
+    return f.document.value("has_counter", false) || f.document.contains("counter");
+}
+static bool formHasBarcode(const postal::Form& f) {
+    if (f.document.contains("has_barcode")) return f.document.value("has_barcode", false);
+    for (bool bk : {false, true}) {
+        if (bk && !f.document.contains("back")) continue;
+        const auto& side = bk ? f.document.at("back") : f.document;
+        if (!side.contains("fill_layer") || !side["fill_layer"].is_array()) continue;
+        for (const auto& n : side["fill_layer"]) {
+            const auto t = n.value("type", "");
+            if (t == "barcode" || t == "qr" || t == "datamatrix") return true;
+        }
+    }
+    return false;
+}
+static bool formIsFillable(const postal::Form& f) {
+    if (f.previewSizeOnly()) return false;
+    if (f.document.contains("is_fillable")) return f.document.value("is_fillable", false);
+    const size_t fallback = f.document.contains("fields") ? f.document["fields"].size() : size_t(0);
+    return f.document.value("field_count", fallback) > 0;
+}
+static const wchar_t* tooltipText(Action a) {
+    switch (a) {
+    case Action::CounterMode:
+        return L"切换规整填表或营业窗口针打样式，支持星号/打叉与轻微偏移模拟";
+    case Action::TuneGlobal:
+        return L"全局校准：对所有打印机生效的毫米偏移与比例微调";
+    case Action::TuneDevice:
+        return L"本机校准：仅针对当前选定打印机的进纸偏移与缩放修正";
+    case Action::TestPage:
+        return L"打印带 1:1 厘米尺规的校准测试页，拿直尺量准后再正式打单";
+    case Action::SheetLayout:
+        return L"实体纸不够时，可在 A4/A3 大纸上按 1:1 原寸定位或自动多联拼版";
+    case Action::PaperInk:
+        return L"白纸打印请保持勾选以保留底色；放入邮政预印纸时请取消勾选，仅打印套填内容。";
+    case Action::CapFillable:
+        return L"筛选含字段模板：可在空白处填字并支持预印纸套打";
+    case Action::CapCounter:
+        return L"筛选支持营业窗口针打/热敏机打坐标的单式（共 12 款）";
+    case Action::CapBarcode:
+        return L"筛选含条码/二维码的单式，支持自动校验位与连号批量递增";
+    case Action::CapReference:
+        return L"显示 27 款仅供查阅尺寸与版式的参考图样（不直接打印）";
+    case Action::FirstGuide:
+        return L"查看 3 步快速上手指南并一键打印 1:1 尺规校准页";
+    default:
+        return nullptr;
+    }
+}
+void Workspace::setQaState(bool dark, Action page, const wchar_t* query, CapFilter cap, Overlay ov) {
+    preferences_.motion = false;
+    preferences_.followSystem = false;
+    preferences_.dark = dark;
+    preferences_.guideSeen = true;
+    transitioning_ = false;
+    browsingAtlas_ = false;
+    references_ = false;
+    printableOnly_ = false;
+    catalogGroup_ = Action::None;
+    capFilter_ = cap;
+    catalogQuery_ = query ? query : L"";
+    atlasQuery_.clear();
+    catalogStart_ = 0;
+    if (page == Action::Workbench && !forms_.empty()) {
+        for (size_t i = 0; i < forms_.size(); ++i) {
+            if (forms_[i].document.value("id", "") == "hd-018") {
+                templateIndex_ = i;
+                break;
+            }
+        }
+        mode_ = postal::PrintMode::Full;
+        back_ = false;
+        zoom_ = 100;
+        pan_ = {};
+        values_ = {{"tracking_number", "XA77905204533"}, {"batch_code", "XY12109 062 010628"}};
+    }
+    page_ = page;
+    overlay_ = ov;
+    if (width_ > 0 && height_ > 0) layout(width_, height_);
+}
 void Workspace::proofPhoto(HWND d){
     draft.path=L"building.jpg";
     SetDlgItemTextW(d,IDC_MARK_REGION,L"风景纪念");SetDlgItemTextW(d,IDC_MARK_SEQUENCE,L"新天鹅堡");
@@ -1122,7 +1203,15 @@ void Workspace::layout(float width, float height) {
             const bool inAtlas = index >= builtinCount_ && index < atlasEnd_;
             if (browsingAtlas_ && !inAtlas) continue;
             
-            if (inAtlas && forms_[index].previewSizeOnly() != (browsingAtlas_ && references_)) continue;
+            const bool wantRef = (browsingAtlas_ && references_) || (!browsingAtlas_ && capFilter_ == CapFilter::Reference);
+            if (inAtlas && forms_[index].previewSizeOnly() != wantRef) continue;
+            if (!browsingAtlas_ && capFilter_ != CapFilter::All) {
+                const auto& cf = forms_[index];
+                if (capFilter_ == CapFilter::Fillable && !formIsFillable(cf)) continue;
+                if (capFilter_ == CapFilter::Counter && !formHasCounter(cf)) continue;
+                if (capFilter_ == CapFilter::Barcode && !formHasBarcode(cf)) continue;
+                if (capFilter_ == CapFilter::Reference && !cf.previewSizeOnly()) continue;
+            }
             if (!inAtlas && printableOnly_ && forms_[index].document.at("id")!="pb-hui-06" && !forms_[index].allowsPrint(postal::PrintMode::Overlay) &&
                 !forms_[index].allowsPrint(postal::PrintMode::Full)) continue;
             // Keep legacy IDs available for saved jobs. Prefer the current
@@ -1154,17 +1243,25 @@ void Workspace::layout(float width, float height) {
             add(catalogGroups[index].action, at(nav_, 10 + (index % 2) * (cell + 6),
                                                 282 + (index / 2) * 24, cell, 22));
         }
+        add(Action::FirstGuide, at(main_, main_.Width - 274, 16, 78, 34));
         add(Action::Atlas, at(main_, main_.Width - 190, 16, 83, 34));
         add(browsingAtlas_ ? Action::AtlasPdf : Action::ImportForm, at(main_, main_.Width - 101, 16, 81, 34));
         add(Action::CatalogSearch, at(main_, 20, 57, content - (query.empty() ? 95 : 135), 30));
         if (!query.empty()) add(Action::ClearQuery, at(main_, main_.Width-149, 57, 34, 30));
         add(Action::PrintableOnly, at(main_, main_.Width-109, 57, 89, 30));
+        if (!browsingAtlas_) {
+            static constexpr Action capActions[]{Action::CapAll, Action::CapFillable, Action::CapCounter, Action::CapBarcode, Action::CapReference};
+            const float gap = 6.0f;
+            const float pillW = (content - gap * 4.0f) / 5.0f;
+            for (int ci = 0; ci < 5; ++ci)
+                add(capActions[ci], at(main_, 20 + ci * (pillW + gap), 93, pillW, 25));
+        }
         std::stable_sort(catalogMatches_.begin(),catalogMatches_.end(),[&](size_t a,size_t b){
             const auto &u=entry031(forms_[a]),&v=entry031(forms_[b]);
             return u.group!=v.group?u.group<v.group:u.rank<v.rank;
         });
-        catalogPageSize_=size_t((std::max)(1.f,std::floor((main_.Height-150)/59)));
-        float y=96;
+        catalogPageSize_=size_t((std::max)(1.f,std::floor((main_.Height-(browsingAtlas_?150.f:178.f))/59)));
+        float y=browsingAtlas_?96.f:126.f;
         for(size_t i=0;i<catalogPageSize_&&catalogStart_+i<catalogMatches_.size();i++){
             auto j=catalogStart_+i;
             if(!i||entry031(forms_[catalogMatches_[j]]).group!=entry031(forms_[catalogMatches_[j-1]]).group)y+=20;
@@ -1237,21 +1334,25 @@ void Workspace::layout(float width, float height) {
 
     firstActiveControl_ = overlay_ == Overlay::None ? 0 : controls_.size();
     if (overlay_ == Overlay::Review) {
-        overlayBounds_ = {width - 482, (height - 515) / 2, 458, 515};
-        if(currentForm().document.at("id")!="hd-017") add(Action::ModeBlank, at(overlayBounds_, 20, 62, 134, 36));
-        add(Action::ReviewFill,at(overlayBounds_,313,12,125,39));
-        add(Action::ModeOverlay, at(overlayBounds_, 162, 62, 134, 36));
-        add(Action::ModeFull, at(overlayBounds_, 304, 62, 134, 36));
-        add(Action::ChoosePrinter, at(overlayBounds_, 20, 267, 203, 35));
-        add(Action::MatchPaper, at(overlayBounds_, 234, 267, 204, 35));
-        add(Action::TuneGlobal, at(overlayBounds_, 20, 312, 134, 34));
-        add(Action::TuneDevice, at(overlayBounds_, 162, 312, 134, 34));
-        add(Action::TestPage, at(overlayBounds_, 304, 312, 134, 34));
-        add(Action::PaperInk, at(overlayBounds_,20,417,418,35));
-        add(Action::SheetLayout, at(overlayBounds_,20,378,418,33));
-        add(Action::Dismiss, at(overlayBounds_, 20, 462, 80, 36));
-        add(Action::SendPrint, at(overlayBounds_, 286, 462, 152, 36));
-        if (currentForm().hasBack()) add(Action::PrintSides, at(overlayBounds_, 105, 462, 170, 36));
+        overlayBounds_ = {width - 498, (height - 515) / 2, 474, 515};
+        if(currentForm().document.at("id")!="hd-017") add(Action::ModeBlank, at(overlayBounds_, 20, 62, 140, 36));
+        add(Action::ReviewFill,at(overlayBounds_,329,12,125,39));
+        add(Action::ModeOverlay, at(overlayBounds_, 167, 62, 140, 36));
+        add(Action::ModeFull, at(overlayBounds_, 314, 62, 140, 36));
+        add(Action::ChoosePrinter, at(overlayBounds_, 20, 267, 211, 35));
+        add(Action::MatchPaper, at(overlayBounds_, 242, 267, 212, 35));
+        add(Action::TuneGlobal, at(overlayBounds_, 20, 312, 140, 34));
+        add(Action::TuneDevice, at(overlayBounds_, 167, 312, 140, 34));
+        add(Action::TestPage, at(overlayBounds_, 314, 312, 140, 34));
+        add(Action::PaperInk, at(overlayBounds_,20,417,434,35));
+        add(Action::SheetLayout, at(overlayBounds_,20,378,434,33));
+        add(Action::Dismiss, at(overlayBounds_, 20, 462, 82, 36));
+        add(Action::SendPrint, at(overlayBounds_, 302, 462, 152, 36));
+        if (currentForm().hasBack()) add(Action::PrintSides, at(overlayBounds_, 110, 462, 182, 36));
+    } else if (overlay_ == Overlay::Guide) {
+        overlayBounds_ = {(width - 520) / 2, (height - 360) / 2, 520, 360};
+        add(Action::GuideTestPage, at(overlayBounds_, 24, 298, 224, 38));
+        add(Action::GuideClose, at(overlayBounds_, 272, 298, 224, 38));
     }
 }
 
@@ -1376,6 +1477,30 @@ bool Workspace::execute(Action action, DWORD now) {
         else printableOnly_ = !printableOnly_;
         catalogStart_ = 0;
         layout(width_,height_);
+        break;
+    case Action::CapAll: case Action::CapFillable: case Action::CapCounter: case Action::CapBarcode: case Action::CapReference:
+        capFilter_ = action == Action::CapFillable ? CapFilter::Fillable :
+                     action == Action::CapCounter ? CapFilter::Counter :
+                     action == Action::CapBarcode ? CapFilter::Barcode :
+                     action == Action::CapReference ? CapFilter::Reference : CapFilter::All;
+        catalogStart_ = 0;
+        layout(width_, height_);
+        break;
+    case Action::FirstGuide:
+        overlay_ = Overlay::Guide;
+        layout(width_, height_);
+        break;
+    case Action::GuideClose:
+        overlay_ = Overlay::None;
+        if (!preferences_.guideSeen) { preferences_.guideSeen = true; savePreferences(preferences_); }
+        layout(width_, height_);
+        break;
+    case Action::GuideTestPage:
+        if (!preferences_.guideSeen) { preferences_.guideSeen = true; savePreferences(preferences_); }
+        mode_ = postal::PrintMode::Calibration;
+        select(Action::Workbench, now);
+        overlay_ = Overlay::Review;
+        layout(width_, height_);
         break;
     case Action::CatalogPrev: case Action::CatalogNext:
         if (action == Action::CatalogPrev) catalogStart_ -= (std::min)(catalogStart_, catalogPageSize_);
@@ -1948,7 +2073,7 @@ bool Workspace::formCommand(HWND owner, Action action, DWORD now, Storage& stora
         auto menu=CreatePopupMenu();
         AppendMenuW(menu,MF_STRING,1,L"常规规整模式");
         AppendMenuW(menu,MF_STRING,2,L"营业柜台机打模式");
-        AppendMenuW(menu,MF_STRING,3,shift?L"关闭真实套打微偏":L"开启真实套打微偏");
+        AppendMenuW(menu,MF_STRING,3,shift?L"关闭模拟针打微偏":L"开启模拟针打微偏（贴近窗口机打效果）");
         if(is2102){
             AppendMenuW(menu,MF_STRING,4,star?L"改用手写打叉（×）":L"改用机打星号（*，默认）");
         }
@@ -2218,6 +2343,24 @@ void Workspace::draw(Graphics& g, Action hovered, Action pressed, Action focused
         rect.Inflate(-1, -1);
         roundStroke(g, rect, 10, p.focus, 1.6f);
     }
+    if (const wchar_t* tip = (hovered != Action::None && contains(hovered)) ? tooltipText(hovered) : nullptr) {
+        const auto anchor = bounds(hovered);
+        Gdiplus::Font tipFont(L"Microsoft YaHei UI", 11.0f, Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+        RectF measured{};
+        g.MeasureString(tip, -1, &tipFont, Gdiplus::PointF(0, 0), &measured);
+        const float maxW = (std::min)(width_ - 28.0f, 480.0f);
+        const float tw = (std::min)(maxW, measured.Width + 24.0f);
+        const float th = 28.0f;
+        float tx = anchor.X + (anchor.Width - tw) / 2.0f;
+        tx = (std::max)(12.0f, (std::min)(width_ - tw - 12.0f, tx));
+        float ty = anchor.GetBottom() + 7.0f;
+        if (ty + th > height_ - 12.0f) ty = (std::max)(12.0f, anchor.Y - th - 7.0f);
+        const RectF box{tx, ty, tw, th};
+        roundFill(g, {tx, ty + 2, tw, th}, 8, Color(60, 0, 0, 0));
+        roundFill(g, box, 8, alpha(preferences_.dark ? Color(0xff1e292c) : Color(0xfffdfefe), 248));
+        roundStroke(g, box, 8, alpha(p.accent, 150), 1.0f);
+        label(g, tip, {tx + 10, ty + 1, tw - 20, th - 2}, 11, p.text, false, StringAlignmentCenter);
+    }
 }
 
 static bool annotationOnly(const postal::Form& form){
@@ -2427,18 +2570,35 @@ void Workspace::drawPage(Graphics& g, const Palette& p, Action hovered, Action p
         auto heading = browsingAtlas_ ? (references_ ? L"资料 · " : L"图鉴 · ") + std::to_wstring(sectionCount) + L" 张"
             : L"已加载 " + std::to_wstring(forms_.size()-atlasSize) + L" 个版面（含图鉴）";
         if (catalogRejected_ && !browsingAtlas_) heading += L"  ·  " + std::to_wstring(catalogRejected_) + L" 项无法加载";
-        label(g, heading.c_str(), at(main_, 20, 16, main_.Width - 214, 34), 15, p.text, true);
+        label(g, heading.c_str(), at(main_, 20, 16, main_.Width - 298, 34), 15, p.text, true);
+        drawButton(Action::FirstGuide, L"新手引导");
         drawButton(Action::Atlas, browsingAtlas_ ? L"返回单式" : L"高清图鉴");
         if (browsingAtlas_) drawButton(Action::AtlasPdf, L"原版 PDF");
         else drawButton(Action::ImportForm, L"打开模板");
         const auto& term = browsingAtlas_ ? atlasQuery_ : catalogQuery_;
-        const std::wstring search = term.empty() ? (browsingAtlas_ ? L"搜索编号、名称或页码（如 P75）" : L"搜索名称、单号前缀或年代") : L"搜索 · " + term;
+        const std::wstring search = term.empty() ? L"搜索单式编号、名称或用途（如 邮1101、CN22）" : L"搜索 · " + term;
         drawButton(Action::CatalogSearch, L"");
         if (contains(Action::ClearQuery)) drawButton(Action::ClearQuery,L"×");
         drawButton(Action::PrintableOnly, browsingAtlas_ ? (references_ ? L"返回图鉴" : L"参考资料") : L"仅可打印", browsingAtlas_ ? references_ : printableOnly_);
+        if (!browsingAtlas_) {
+            struct CapPill { Action action; CapFilter filter; const wchar_t* title; };
+            static constexpr CapPill pills[]{
+                {Action::CapAll, CapFilter::All, L"全部"},
+                {Action::CapFillable, CapFilter::Fillable, L"可填空套打"},
+                {Action::CapCounter, CapFilter::Counter, L"支持柜台机打"},
+                {Action::CapBarcode, CapFilter::Barcode, L"支持连号条码"},
+                {Action::CapReference, CapFilter::Reference, L"仅底图参考"},
+            };
+            for (const auto& cp : pills) {
+                const auto r = bounds(cp.action);
+                const bool sel = capFilter_ == cp.filter;
+                button(g, r, cp.action, hovered, pressed, p, sel);
+                label(g, cp.title, r, 11, sel ? p.accent : p.muted, sel, StringAlignmentCenter);
+            }
+        }
         if (catalogMatches_.empty()) {
             const auto empty = forms_.empty() ? L"暂无通过原件验收的中国邮政模板" : L"当前筛选条件下没有匹配项";
-            label(g, empty, at(main_, 20, 92, width, 39), 14, p.muted);
+            label(g, empty, at(main_, 20, browsingAtlas_ ? 92.f : 126.f, width, 39), 14, p.muted);
         }
         for (size_t index = 0; index < catalogPageSize_ && catalogStart_ + index < catalogMatches_.size(); ++index) {
             const auto action = static_cast<Action>(static_cast<int>(Action::CatalogRow) + index);
@@ -2452,7 +2612,25 @@ void Workspace::drawPage(Graphics& g, const Palette& p, Action hovered, Action p
             auto capsule=at(rect,7,5,104,26);
             roundFill(g,capsule,6,p.control);
             label(g,item.code,capsule,12,p.accent,true,StringAlignmentCenter);
-            label(g,item.title?item.title:form.name().c_str(),at(rect,122,0,rect.Width-130,36),14,p.text);
+            struct Badge { const wchar_t* text; Color bg, fg; float w; };
+            std::vector<Badge> badges;
+            if (form.previewSizeOnly()) {
+                badges.push_back({L"仅参考", alpha(p.muted, 42), p.muted, 48.0f});
+            } else {
+                if (formHasCounter(form)) badges.push_back({L"机打", alpha(p.accent, 42), p.accent, 38.0f});
+                if (formHasBarcode(form)) badges.push_back({L"条码", Color(48, 22, 118, 178), preferences_.dark ? Color(0xff7ec3f7) : Color(0xff145c96), 38.0f});
+                if (formIsFillable(form)) badges.push_back({L"可套打", Color(44, 188, 112, 16), preferences_.dark ? Color(0xfff0b95e) : Color(0xff9a5a00), 48.0f});
+            }
+            float bx = rect.GetRight() - 8.0f;
+            for (auto it = badges.rbegin(); it != badges.rend(); ++it) {
+                bx -= it->w;
+                RectF br{bx, rect.Y + 8.0f, it->w, 20.0f};
+                roundFill(g, br, 5, it->bg);
+                label(g, it->text, br, 10, it->fg, true, StringAlignmentCenter);
+                bx -= 4.0f;
+            }
+            const float titleW = (std::max)(40.0f, bx - (rect.X + 122.0f) - 4.0f);
+            label(g,item.title?item.title:form.name().c_str(),at(rect,122,0,titleW,36),14,p.text);
         }
         if (contains(Action::CatalogPrev)) drawButton(Action::CatalogPrev, L"上一页");
         if (contains(Action::CatalogNext)) drawButton(Action::CatalogNext, L"下一页");
@@ -2531,13 +2709,49 @@ void Workspace::drawInspector(Graphics& g, const Palette& p, Action hovered, Act
             y+=24;
         };
         row(L"单式详情",true);row(item.code,true);
-        auto wrap=[&](std::wstring t){size_t n=size_t(w/13);while(!t.empty()){row(t.substr(0,n));t.erase(0,n);}};
+        auto wrap=[&](std::wstring t){
+            // Visual-width wrapping with basic CJK kinsoku (never orphan closing punctuation on a new line).
+            auto isNoBreakStart=[](wchar_t ch){
+                return wcschr(L")）]】。，；、：.,;",ch)!=nullptr;
+            };
+            auto charWidth=[](wchar_t ch)->float{
+                if(ch<0x80)return (ch==L'i'||ch==L'l'||ch==L'I'||ch==L' '||ch==L'.'||ch==L','||ch==L':'||ch==L';')?0.36f:0.56f;
+                return 1.0f;
+            };
+            const float limit=w/12.2f;
+            size_t pos=0;
+            while(pos<t.size()){
+                float used=0.0f;
+                size_t end=pos;
+                while(end<t.size() && used+charWidth(t[end])<=limit){
+                    used+=charWidth(t[end]);
+                    ++end;
+                }
+                if(end==pos)++end;
+                if(end<t.size() && isNoBreakStart(t[end])){
+                    if(end+1==t.size() || !isNoBreakStart(t[end+1]))++end;
+                    else if(end>pos+1)--end;
+                }
+                row(t.substr(pos,end-pos));
+                pos=end;
+            }
+        };
         wrap(item.title?item.title:f.name());
         if(*item.purpose){row(L"业务用途",true);wrap(item.purpose);}
         row(L"出处与规格",true);wrap(postal::wide(f.document.value("category","")));
         row(paperName(f)+(f.hasBack()?L" · 双面 / 联次":L" · 单面"));
         wrap(f.paperGuide().material);
         if(f.document.contains("standard"))wrap(postal::wide(f.document["standard"].value("print_colors","")));
+        row(L"支持能力",true);
+        if(f.previewSizeOnly())wrap(L"仅底图参考（不可直接套打）");
+        else{
+            std::wstring caps;
+            if(formHasCounter(f))caps+=L"柜台机打 · ";
+            if(formHasBarcode(f))caps+=L"连号条码 · ";
+            if(formIsFillable(f))caps+=L"可填空套打 · ";
+            if(caps.size()>=3)caps.resize(caps.size()-3);
+            wrap(caps.empty()?L"原版 1:1 矢量底图":caps);
+        }
         row(L"填写规范",true);
         if(!wcscmp(item.code,L"CN 06")||!wcscmp(item.code,L"CP 74"))wrap(L"S10 · V 系列保价邮件号");
         if(!wcscmp(item.code,L"CN 04")||!wcscmp(item.code,L"邮 2107"))wrap(L"S10 · R 系列挂号邮件号");
@@ -2590,6 +2804,35 @@ void Workspace::drawOverlay(Graphics& g, const Palette& p, Action hovered, Actio
     roundFill(g, {0, 0, width_, height_}, 18, Color(44, 12, 31, 36));
     roundGradient(g, panel, 15, alpha(p.glassTop, 255), alpha(p.glassBottom, 255));
     glassCard(g, panel, 15, p);
+    if (overlay_ == Overlay::Guide) {
+        label(g, L"首次打印快速引导 · 三步上手 1:1 实寸", at(panel, 24, 18, panel.Width - 48, 30), 19, p.text, true);
+        label(g, L"邮境默认按物理毫米 1:1 输出，无需担心缩放漂移。", at(panel, 24, 50, panel.Width - 48, 22), 12, p.muted);
+        struct StepCard { const wchar_t* num; const wchar_t* title; const wchar_t* desc; };
+        static constexpr StepCard steps[]{
+            {L"1", L"选择用途", L"空白单（打空白原件）/ 填空套打（往预印纸套字）/ 完整合成（白纸直出成品）"},
+            {L"2", L"核对纸张", L"实体原寸直打，或使用 A4/A3 大纸按 1:1 原寸自动居中、多联拼版"},
+            {L"3", L"打印 1:1 尺规测试页", L"先用普通白纸核对直尺刻度；如有偏差，在“本机校准”中输入毫米修正"},
+        };
+        float sy = 86.0f;
+        for (const auto& s : steps) {
+            const RectF card = at(panel, 24, sy, panel.Width - 48, 58);
+            roundFill(g, card, 10, p.control);
+            roundStroke(g, card, 10, alpha(p.edge, 110));
+            const RectF dot = at(card, 12, 15, 28, 28);
+            roundFill(g, dot, 14, p.accent);
+            label(g, s.num, dot, 14, p.accentText, true, StringAlignmentCenter);
+            label(g, s.title, at(card, 50, 8, card.Width - 62, 22), 14, p.text, true);
+            label(g, s.desc, at(card, 50, 30, card.Width - 62, 22), 11, p.muted);
+            sy += 68.0f;
+        }
+        const auto testBtn = bounds(Action::GuideTestPage);
+        button(g, testBtn, Action::GuideTestPage, hovered, pressed, p, false, true);
+        label(g, L"打印 1:1 尺规测试页", testBtn, 14, p.accentText, true, StringAlignmentCenter);
+        const auto closeBtn = bounds(Action::GuideClose);
+        button(g, closeBtn, Action::GuideClose, hovered, pressed, p, false, false);
+        label(g, L"我知道了，开始使用", closeBtn, 14, p.text, true, StringAlignmentCenter);
+        return;
+    }
     const auto& form = currentForm();
     const auto guide = form.paperGuide();
     label(g, replay_ ? L"打印预览 · 核对纸张" : L"打印预览", at(panel, 20, 11, 287, 29), 20, p.text, true);
@@ -2600,35 +2843,35 @@ void Workspace::drawOverlay(Graphics& g, const Palette& p, Action hovered, Actio
         label(g, title, bounds, 13, selected ? p.accent : p.text, selected, StringAlignmentCenter);
     };
     if(form.document.at("id")!="hd-017") chip(Action::ModeBlank, L"空白单", mode_ == postal::PrintMode::Blank);
-    chip(Action::ReviewFill,L"填写 / 修改…",true);
-    chip(Action::ModeOverlay, L"填空套打…", mode_ == postal::PrintMode::Overlay);
+    chip(Action::ReviewFill,L"填写 / 修改",true);
+    chip(Action::ModeOverlay, L"填空套打", mode_ == postal::PrintMode::Overlay);
     chip(Action::ModeFull, form.document.at("id")=="hd-017"?L"条码本体":L"完整合成", mode_ == postal::PrintMode::Full);
-    roundFill(g, at(panel, 20, 109, 418, 94), 13, p.control);
+    roundFill(g, at(panel, 20, 109, 434, 94), 13, p.control);
     const auto size = paperName(form);
-    label(g, size.c_str(), at(panel, 32, 113, 308, 26), 18, p.accent, true);
-    label(g, guide.material.c_str(), at(panel, 32, 141, 310, 22), 13, p.text, true);
-    label(g, guide.printer.c_str(), at(panel, 32, 165, 310, 19), 12, p.muted);
+    label(g, size.c_str(), at(panel, 32, 113, 318, 26), 18, p.accent, true);
+    label(g, guide.material.c_str(), at(panel, 32, 141, 320, 22), 13, p.text, true);
+    label(g, guide.printer.c_str(), at(panel, 32, 165, 320, 19), 12, p.muted);
     label(g, form.allowsPrint(mode_) ? L"二次进纸保持同一纸面和进纸边" : L"此图样在当前模式仅供预览",
-          at(panel, 32, 183, 310, 15), 11, p.muted);
-    feedDiagram(g, at(panel, 354, 117, 70, 77), form, p);
+          at(panel, 32, 183, 320, 15), 11, p.muted);
+    feedDiagram(g, at(panel, 368, 117, 70, 77), form, p);
     const auto placementPage=printPage(true);
     const bool stockWarning=customStockMismatch(placement_,target_);
     const bool warning = stockWarning || (target_.ready() && (placementPage.placement.anchor ?
         (placementPage.offsetX < -0.025f || placementPage.offsetY < -0.025f ||
          placementPage.offsetX+form.width()>placementPage.sheetWidth+0.025f ||
          placementPage.offsetY+form.height()>placementPage.sheetHeight+0.025f) : !target_.matches(form)));
-    chip(Action::PaperInk,placement_.paperInk ? L"□ 默认：含原始纸底色（白纸打印 / 电子导出）" : L"☑ 预印彩纸模式：仅印油墨，省墨不铺底色",!placement_.paperInk);
-    chip(Action::SheetLayout,placement_.anchor==2?L"大纸 1:1 · 居中  /  调整纸张与偏移":
-         placement_.anchor?L"大纸 1:1 · 左上角  /  调整纸张与偏移":L"使用较大纸张按原尺寸打印…",placement_.anchor!=0);
+    chip(Action::PaperInk,placement_.paperInk ? L"☑ 默认：含原始纸底色（白纸打印 / 电子导出）" : L"□ 已取消底色：仅印油墨（适用于邮政预印彩纸）",!placement_.paperInk);
+    chip(Action::SheetLayout,placement_.anchor==2?L"大纸 1:1 居中 / 调整定位":
+         placement_.anchor?L"大纸 1:1 左上角 / 调整定位":L"用大纸原寸打印 / 居中等比",placement_.anchor!=0);
     label(g, target_.ready() ? target_.name().c_str() : L"先选择打印机以核对当前纸张",
-          at(panel, 21, 214, 415, 21), 13, p.text, true);
+          at(panel, 21, 214, 431, 21), 13, p.text, true);
     std::wstring printer = target_.ready() ? L"设备纸张 " + devicePaper(target_.paper()) : L"驱动纸张未读取";
     if(stockWarning)printer=postal::wide(postal::customStockHint);
     else if(warning && placement_.anchor) printer+=L" · 超出纸面，请调整定位";
     else if (warning) printer += paperRejected_ ? L" · 驱动未接受匹配" : L" · 尺寸或方向相差超过 2 mm";
     else if (target_.ready()) printer += L" · 尺寸匹配";
-    if (warning) roundFill(g, at(panel, 19, 237, 420, 24), 7, Color(100, 228, 161, 63));
-    label(g, printer.c_str(), at(panel, 25, 237, 410, 24), 12, p.text);
+    if (warning) roundFill(g, at(panel, 19, 237, 436, 24), 7, Color(100, 228, 161, 63));
+    label(g, printer.c_str(), at(panel, 25, 237, 426, 24), 12, p.text);
     chip(Action::ChoosePrinter, L"选择打印机／属性");
     chip(Action::MatchPaper, form.document.at("id") == "pb-hui-06" ? L"确认实物尺寸" : L"一键匹配纸张", warning);
     chip(Action::TuneGlobal, L"全局校准");

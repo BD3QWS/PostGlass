@@ -145,6 +145,7 @@ void validate(const Json& doc) {
                     "unsupported field rotation");
         }
         if (n.contains("size")) number(n.at("size"), 0.5f, 40);
+        if (n.contains("min_size")) { require(type == "field", "min_size only on field"); number(n.at("min_size"), 1.0f, 20.0f); }
         if (n.contains("font")) {
             const auto font = n.at("font").get<std::string>();
             require(type == "field" && (font == "SimSun" || font == "SimHei" || font == "KaiTi" || font=="FangSong" || font=="Arial" || font=="Times New Roman" ||
@@ -257,12 +258,14 @@ void text(Graphics& g, const std::wstring& value, const RectF& b, const Json& n,
                              fallback.GetLastStatus() == Ok ? &fallback : FontFamily::GenericSansSerif();
     const auto style = n.value("bold", false) && face->IsStyleAvailable(FontStyleBold) ? FontStyleBold : FontStyleRegular;
     float size=n.value("size",2.8f);
+    const bool multiline = n.value("multiline", false);
+    const float minSize = multiline ? n.value("min_size", 2.12f) : 0.0f;
     StringFormat format;
     const auto align = n.value("align", "left");
     format.SetAlignment(align == "center" ? StringAlignmentCenter : align == "right" ? StringAlignmentFar : StringAlignmentNear);
     const auto valign=n.value("valign","center");
     format.SetLineAlignment(valign=="top"?StringAlignmentNear:valign=="bottom"?StringAlignmentFar:StringAlignmentCenter);
-    if(!n.value("multiline",false))format.SetFormatFlags(StringFormatFlagsNoWrap);
+    if(!multiline)format.SetFormatFlags(StringFormatFlagsNoWrap);
     format.SetTrimming(StringTrimmingNone);
     SolidBrush brush(color);
     for (int step=0; step<32; ++step) {
@@ -277,6 +280,51 @@ void text(Graphics& g, const std::wstring& value, const RectF& b, const Json& n,
                 require(letters.AddString(value.c_str(),int(value.size()),face,style,size,b,&format)==Ok,"无法导出文字轮廓");
                 pgvec::fill(g,&brush,&letters);
             }else g.DrawString(value.c_str(), -1, &font, b, &format, &brush);
+            return;
+        }
+        if (multiline && size * 0.90f < minSize) {
+            // Respect readable floor (>=6pt) by explicit character wrapping at minSize.
+            const float drawSize = (std::max)(minSize, size);
+            Font wrapFont(face, drawSize, style, UnitPixel);
+            StringFormat measureFmt;
+            measureFmt.SetFormatFlags(StringFormatFlagsNoWrap | StringFormatFlagsMeasureTrailingSpaces);
+            auto measureLine = [&](const std::wstring& s) -> float {
+                RectF r{};
+                g.MeasureString(s.c_str(), int(s.size()), &wrapFont, PointF{0, 0}, &measureFmt, &r);
+                return r.Width;
+            };
+            std::vector<std::wstring> wrapped;
+            std::wstring cur;
+            for (wchar_t ch : value) {
+                if (ch == L'\r') continue;
+                if (ch == L'\n') { wrapped.push_back(cur); cur.clear(); continue; }
+                std::wstring next = cur + ch;
+                if (!cur.empty() && measureLine(next) > b.Width - 0.1f) {
+                    wrapped.push_back(cur);
+                    cur.assign(1, ch);
+                } else cur = std::move(next);
+            }
+            if (!cur.empty()) wrapped.push_back(cur);
+            const float lineStep = drawSize * 1.24f;
+            float y = valign == "bottom" ? b.GetBottom() - lineStep * wrapped.size()
+                    : valign == "center" ? b.Y + (b.Height - lineStep * wrapped.size()) * 0.5f
+                    : b.Y;
+            StringFormat lineFmt;
+            lineFmt.SetAlignment(format.GetAlignment());
+            lineFmt.SetLineAlignment(StringAlignmentNear);
+            lineFmt.SetFormatFlags(StringFormatFlagsNoWrap);
+            for (const auto& ln : wrapped) {
+                if (y + drawSize > b.GetBottom() + 0.4f) break;
+                RectF lr{b.X, y, b.Width, lineStep};
+                if (pgvec::active) {
+                    GraphicsPath letters;
+                    if (letters.AddString(ln.c_str(), int(ln.size()), face, style, drawSize, lr, &lineFmt) == Ok)
+                        pgvec::fill(g, &brush, &letters);
+                } else {
+                    g.DrawString(ln.c_str(), -1, &wrapFont, lr, &lineFmt, &brush);
+                }
+                y += lineStep;
+            }
             return;
         }
         size*=.90f;

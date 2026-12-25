@@ -1,0 +1,30 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+ PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "PostGlass 项目"
+            VALUE "FileDescription", "邮境 (PostGlass) — 邮政单式与条码打印工作台"
+            VALUE "FileVersion", "@POSTGLASS_VERSION@.0"
+            VALUE "InternalName", "PostGlass"
+            VALUE "LegalCopyright", "MIT License — PostGlass Contributors"
+            VALUE "OriginalFilename", "PostGlass.exe"
+            VALUE "ProductName", "邮境 (PostGlass)"
+            VALUE "ProductVersion", "@POSTGLASS_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

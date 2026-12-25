@@ -2,9 +2,10 @@
 param(
     [string]$Makensis = 'makensis.exe',
     [string]$Version = '',
-    [string]$X86 = 'out/build/xp-x86/Release/PostalLabelStudio.exe',
-    [string]$X64 = 'out/build/win-x64/Release/PostalLabelStudio.exe',
-    [string]$Arm64 = 'out/build/win-arm64/Release/PostalLabelStudio.exe',
+    [string]$X86 = 'out/build/xp-x86/Release/PostGlass.exe',
+    [string]$X64 = 'out/build/win-x64/Release/PostGlass.exe',
+    [string]$Arm64 = 'out/build/win-arm64/Release/PostGlass.exe',
+    [string]$SignCommand = '',
     [switch]$ModernPreview
 )
 
@@ -59,7 +60,6 @@ try {
     & python tools/build_catalog.py $compiled
     if ($LASTEXITCODE) { throw 'Catalog compilation failed' }
     $install = @('!macro InstallPostalTemplates','SetOutPath "$INSTDIR\atlas"')
-    $cleanup = @('ClearErrors','ExecWait ''$\"$INSTDIR\${APP}$\" --retire-025-templates'' $0','IfErrors 0 +2','StrCpy $0 1','StrCmp $0 0 +2','DetailPrint "部分旧模板被占用，已保留。"','ClearErrors')
     $uninstall = @('!macro UninstallPostalTemplates')
     $uninstall += 'Delete "$INSTDIR\atlas\atlas.pdf"'
     $install += 'SetOutPath "$INSTDIR\atlas\compiled"'
@@ -67,8 +67,6 @@ try {
         $install += 'File "' + (Join-Path $compiled $file) + '"'
         $uninstall += 'Delete "$INSTDIR\atlas\compiled\' + $file + '"'
     }
-    $install += @('${If} $PreviousDir != ""') + $cleanup + @('${EndIf}')
-    $uninstall += $cleanup
     $uninstall += 'RMDir "$INSTDIR\atlas\compiled"'
     $uninstall += 'RMDir "$INSTDIR\atlas"'
     $list = Join-Path $env:TEMP ('PostGlass-templates-' + [Guid]::NewGuid().ToString('N') + '.nsh')
@@ -79,6 +77,11 @@ try {
     }
     finally { Remove-Item -LiteralPath $list -ErrorAction SilentlyContinue }
     if ($LASTEXITCODE -ne 0) { throw "NSIS failed ($LASTEXITCODE)." }
+    if (-not [string]::IsNullOrWhiteSpace($SignCommand)) {
+        Write-Host "Signing installer using SignCommand ..."
+        & ([scriptblock]::Create($SignCommand.Replace('{FILE}', $out)))
+        if ($LASTEXITCODE -ne 0) { throw "Code signing failed ($LASTEXITCODE)." }
+    }
     Get-Item -LiteralPath $out | Select-Object -ExpandProperty FullName
 }
 finally { Pop-Location }

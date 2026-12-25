@@ -8,6 +8,7 @@ struct Preferences {
     bool dark = false;
     bool motion = true;
     bool followSystem = true;
+    bool guideSeen = false;
 };
 
 bool systemAppDark();

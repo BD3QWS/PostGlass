@@ -13,7 +13,7 @@ try {
     & cmake --build --preset $Preset
     if ($LASTEXITCODE -ne 0) { throw "CMake build failed for $Preset ($LASTEXITCODE)." }
 
-    $exe = Join-Path $PWD "out\build\$Preset\Release\PostalLabelStudio.exe"
+    $exe = Join-Path $PWD "out\build\$Preset\Release\PostGlass.exe"
     Get-Item -LiteralPath $exe | Select-Object -ExpandProperty FullName
 }
 finally {

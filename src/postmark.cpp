@@ -250,9 +250,9 @@ bool makeSketch(const wchar_t* path,int level,std::string& result,int bias,int t
     if(!w||!h||double(w)*h>64000000||level<0||level>2)return false;
     float scale=(side-6.f)/(std::max)(w,h);
     float left=(side-w*scale)*.5f,top=(side-h*scale)*.5f;
-    Bitmap small(side,side);
+    Bitmap smallBmp(side,side);
     {
-        Graphics canvas(&small);
+        Graphics canvas(&smallBmp);
         canvas.Clear(Color::White);
         canvas.SetInterpolationMode(InterpolationModeHighQualityBicubic);
 
@@ -262,7 +262,7 @@ bool makeSketch(const wchar_t* path,int level,std::string& result,int bias,int t
     int hist[256]={};
     double sum=0;
     for(int i=0;i<side*side;i++){
-        Color c;small.GetPixel(i%side,i/side,&c);
+        Color c;smallBmp.GetPixel(i%side,i/side,&c);
         int l=(30*c.GetR()+59*c.GetG()+11*c.GetB())/100;
         if(invert)l=255-l;
         lum[i]=l;hist[l]++;sum+=l;
@@ -397,7 +397,7 @@ static StampPlate fittedPlate(const Postmark& m,const StampPlate& source){
     return p;
 }
 static void drawPlate(Graphics& g,const Postmark& m,const StampPlate& plate){
-    static const char* const layers[][4]={
+    static const std::string layers[][4]={
 #include "stamp_assets.inc"
     };
     const int index=int(m.style)-int(PostmarkStyle::Triangle);
@@ -505,7 +505,7 @@ static void drawPlate(Graphics& g,const Postmark& m,const StampPlate& plate){
     layer(0);
     if(m.style==PostmarkStyle::Prepaid){
         if((m.brand.empty()||m.brand==L"中国邮政")&&(m.latinBrand.empty()||m.latinBrand==L"CHINA POST")){
-            static const char* logo=
+            static const std::string logo=
 #include "stamp_wordmark.inc"
             ;
             static thread_local auto art=loadOriginal({{"format","svg"},{"content",encodeAsset(logo)}},40,20);

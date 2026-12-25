@@ -15,7 +15,7 @@
 
 namespace {
 
-constexpr wchar_t windowClass[] = L"PostalLabelStudioWindow";
+constexpr wchar_t windowClass[] = L"PostGlassWindow";
 constexpr wchar_t appTitle[] = L"邮境 (PostGlass)";
 constexpr ULONG_PTR openTemplateMessage = 0x5047464D;
 constexpr UINT dpiChanged = 0x02E0;
@@ -37,6 +37,8 @@ public:
     bool open(HINSTANCE instance, int show);
 #include "../tests/visual.inc"
     void openTemplate(const std::wstring& path);
+    bool guideSeen() const { return ui_.guideSeen(); }
+    void openGuide() { ui_.showGuide(); InvalidateRect(window_, nullptr, FALSE); }
 
 private:
     LRESULT handle(UINT message, WPARAM wParam, LPARAM lParam);
@@ -84,7 +86,7 @@ private:
             if(SetPropW(search_,L"PostGlass.Search",(HANDLE)GetWindowLongPtrW(search_,GWLP_WNDPROC)))
                 SetWindowLongPtrW(search_,GWLP_WNDPROC,(LONG_PTR)searchProc);
             SendMessageW(search_,EM_SETLIMITTEXT,128,0);
-            SendMessageW(search_,0x1501,TRUE,(LPARAM)L"搜索名称、编号、年代或页码");
+            SendMessageW(search_,0x1501,TRUE,(LPARAM)L"搜索单式名称、编号或用途（如 邮1101、CN22）");
         }
         if(searchScale_!=scale_){
             auto prev=searchFont_;
@@ -579,9 +581,7 @@ LRESULT Window::handle(UINT message, WPARAM wParam, LPARAM lParam) {
 
 }  // namespace
 
-#include "legacy_cleanup.hpp"
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR arguments, int show) {
-    if (arguments && !std::wcscmp(arguments,L"--retire-025-templates"))return cleanLegacyCatalog();
     if (arguments && std::wcscmp(arguments, L"--upgrade-check") == 0) return checkUpgradeProcesses(false);
     if (arguments && std::wcscmp(arguments, L"--upgrade-close") == 0) return checkUpgradeProcesses(true);
     if (arguments && std::wcscmp(arguments, L"--launch-desktop") == 0) return runInDesktopAccount(L"", false);
@@ -657,6 +657,25 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR arguments, int show) {
             postal::exportSheet(job.form,{},job.page,two,0,false,false,false);
             return postal::readAsset(one)==postal::readAsset(two)?0:48;
         }
+        if(arguments && std::wcsstr(arguments, L"--qa-ui")){
+            int argc2 = 0;
+            std::wstring outDir;
+            if (auto argv2 = CommandLineToArgvW(GetCommandLineW(), &argc2)) {
+                if (argc2 >= 3 && std::wcscmp(argv2[1], L"--qa-ui") == 0) outDir = argv2[2];
+                LocalFree(argv2);
+            }
+            if (!outDir.empty()) {
+                wchar_t cwd[MAX_PATH]{}; GetCurrentDirectoryW(MAX_PATH, cwd);
+                {
+                    Storage isolated(cwd);
+                    Window sample(true, isolated);
+                    sample.qaUi(outDir);
+                }
+                Gdiplus::GdiplusShutdown(token);
+                if (SUCCEEDED(com)) CoUninitialize();
+                return 0;
+            }
+        }
         if(arguments && (!std::wcscmp(arguments,L"--visual-check")||!std::wcscmp(arguments,L"--mica-check"))){
             bool live=!std::wcscmp(arguments,L"--mica-check");
             wchar_t cwd[MAX_PATH]{};GetCurrentDirectoryW(MAX_PATH,cwd);
@@ -682,6 +701,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR arguments, int show) {
         Window window(arguments && std::wcscmp(arguments, L"--software") == 0, storage);
         if (window.open(instance, show)) {
             if (!templatePath.empty()) window.openTemplate(templatePath);
+            else if (!window.guideSeen()) window.openGuide();
             MSG message{};
             BOOL result = 0;
             while ((result = GetMessageW(&message, nullptr, 0, 0)) > 0) {

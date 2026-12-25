@@ -167,3 +167,59 @@
         }
         DestroyWindow(window_);
     }
+    void qaUi(const std::wstring& outDir) {
+        CreateDirectoryW(outDir.c_str(), nullptr);
+        CLSID png{};
+        CLSIDFromString(L"{557CF406-1A04-11D3-9A73-0000F81EF32E}", &png);
+        struct DpiSpec { unsigned dpi; const wchar_t* tag; };
+        static constexpr DpiSpec dpis[]{
+            {96, L"dpi100"}, {144, L"dpi150"}, {192, L"dpi200"}
+        };
+        struct ViewSpec {
+            const wchar_t* name;
+            Action page;
+            const wchar_t* query;
+            Workspace::CapFilter cap;
+            Workspace::Overlay ov;
+            bool fullOnly;
+            Action hover;
+        };
+        static constexpr ViewSpec views[]{
+            {L"library", Action::Library, L"", Workspace::CapFilter::All, Workspace::Overlay::None, false, Action::CapCounter},
+            {L"library-counter", Action::Library, L"", Workspace::CapFilter::Counter, Workspace::Overlay::None, true, Action::None},
+            {L"search", Action::Library, L"邮1101", Workspace::CapFilter::All, Workspace::Overlay::None, true, Action::None},
+            {L"workbench", Action::Workbench, L"", Workspace::CapFilter::All, Workspace::Overlay::None, true, Action::None},
+            {L"print", Action::Workbench, L"", Workspace::CapFilter::All, Workspace::Overlay::Review, false, Action::PaperInk},
+            {L"guide", Action::Library, L"", Workspace::CapFilter::All, Workspace::Overlay::Guide, false, Action::None},
+        };
+        const float lw = 1240.0f, lh = 764.0f;
+        for (const auto& ds : dpis) {
+            const float sc = ds.dpi / 96.0f;
+            const int pw = int(lw * sc + 0.5f), ph = int(lh * sc + 0.5f);
+            for (bool dark : {false, true}) {
+                for (const auto& vs : views) {
+                    if (vs.fullOnly && ds.dpi != 96) continue;
+                    ui_.setQaState(dark, vs.page, vs.query, vs.cap, vs.ov);
+                    ui_.layout(lw, lh);
+                    Gdiplus::Bitmap bmp(pw, ph, PixelFormat32bppRGB);
+                    {
+                        Graphics g(&bmp);
+                        g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+                        g.SetTextRenderingHint(Gdiplus::TextRenderingHintClearTypeGridFit);
+                        g.ScaleTransform(sc, sc);
+                        scene_.draw(g, {0, 0, lw, lh}, dark, false, 0);
+                        ui_.draw(g, vs.hover, Action::None, Action::None, false, Backdrop::Software, GetTickCount());
+                        if (vs.query && *vs.query) {
+                            auto sr = ui_.searchRect();
+                            Gdiplus::Font qf(L"Microsoft YaHei UI", 13.0f, Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+                            Gdiplus::SolidBrush qb(dark ? Color(0xffeff7f5) : Color(0xff182628));
+                            g.DrawString(vs.query, -1, &qf, Gdiplus::PointF(sr.X + 10.0f, sr.Y + 6.0f), &qb);
+                        }
+                    }
+                    std::wstring file = outDir + L"\\" + ds.tag + (dark ? L"-dark-" : L"-light-") + vs.name + L".png";
+                    if (bmp.Save(file.c_str(), &png, nullptr) != Gdiplus::Ok)
+                        throw std::runtime_error("qaUi save failed");
+                }
+            }
+        }
+    }

@@ -1,0 +1,49 @@
+name: Sign Windows Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to sign (e.g. v0.9.46)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  sign-release:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Download unsigned installer from release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag }}"
+          $ver = $tag.TrimStart('v')
+          New-Item -ItemType Directory -Force -Path out/unsigned | Out-Null
+          gh release download $tag --pattern "PostGlass-$ver-ModernPreview-Setup.exe" --dir out/unsigned
+
+      - name: Submit signing request to SignPath.io
+        if: ${{ env.SIGNPATH_API_TOKEN != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        env:
+          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: PostGlass
+          signing-policy-slug: release-signing
+          github-artifact-id: unsigned-installer
+          wait-for-completion: true
+          output-artifact-directory: out/signed
+
+      # Note for local / custom Authenticode signing:
+      # scripts/package.ps1 accepts -SignCommand, e.g.:
+      #   pwsh -File scripts/package.ps1 -SignCommand 'signtool sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "{file}"'

@@ -4,12 +4,12 @@ std::string photoPlate(const wchar_t* path,int mode,int bias,int weight,bool inv
     Bitmap image(path);int w=image.GetWidth(),h=image.GetHeight();
     if(!w||!h||double(w)*h>64000000)throw std::runtime_error("图像尺寸无效");
     float z=float(N)/(std::max)(w,h),x0=(N-w*z)/2,y0=(N-h*z)/2;
-    Bitmap small(N,N);
-    {Graphics g(&small);g.Clear(Color::White);g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
+    Bitmap smallBmp(N,N);
+    {Graphics g(&smallBmp);g.Clear(Color::White);g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
     g.DrawImage(&image,x0,y0,w*z,h*z);}
     std::vector<int> l(N*N,255),base(l),mask(N*N),ink(N*N);
     for(int y=0;y<N;y++)for(int x=0;x<N;x++){
-        Color c;small.GetPixel(x,y,&c);int t=(30*c.GetR()+59*c.GetG()+11*c.GetB())/100;
+        Color c;smallBmp.GetPixel(x,y,&c);int t=(30*c.GetR()+59*c.GetG()+11*c.GetB())/100;
         l[y*N+x]=inverse?255-t:t;
     }
     for(auto p:strokes){
