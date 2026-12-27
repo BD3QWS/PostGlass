@@ -169,3 +169,9 @@ python tools/export_gate.py
 ## 开源许可与参考
 
 本项目采用 [MIT License](LICENSE) 开源。内置模板与标准参考见 [templates/README.md](templates/README.md) 与 [installer/README.md](installer/README.md)。
+
+## 共创与维护
+
+项目由 BD3QWS 发起并维护。
+
+**共创者**：OpenAI Codex、Google Antigravity、Anthropic Claude。
